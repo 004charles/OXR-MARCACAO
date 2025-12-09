@@ -1,0 +1,2881 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OX4 Transportes - Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        /* PALETA DE CORES OX4 - APENAS AZUL E BRANCO */
+        :root {
+            --azul: #1C2E4A;
+            --azul-escuro: #162338;
+            --azul-claro: rgba(28, 46, 74, 0.1);
+            --azul-medio: rgba(28, 46, 74, 0.7);
+            --branco: #FFFFFF;
+            --cinza-claro: #F8F9FA;
+            --cinza: #6C757D;
+            --cinza-escuro: #343A40;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        body {
+            background-color: var(--branco);
+            color: var(--cinza-escuro);
+        }
+
+
+        /* Indicadores em Tempo Real */
+.realtime-indicator {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.connection-status {
+    background: var(--azul);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 2px 10px rgba(28, 46, 74, 0.3);
+    animation: slideInRight 0.3s ease;
+}
+
+.connection-status.connected {
+    background: #4caf50;
+}
+
+.connection-status.disconnected {
+    background: #f44336;
+    animation: pulse 1.5s infinite;
+}
+
+.connection-status .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: white;
+    animation: pulseDot 2s infinite;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+@keyframes pulseDot {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.5);
+    }
+}
+
+/* Badge de novas atualizações */
+.update-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #f44336;
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: bold;
+    animation: bounce 0.5s;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* Efeito de realce para atualizações */
+.highlight-update {
+    animation: highlight 1s ease;
+}
+
+@keyframes highlight {
+    0% {
+        background-color: rgba(76, 175, 80, 0.3);
+    }
+    100% {
+        background-color: transparent;
+    }
+}
+
+/* Loading spinner para operações em tempo real */
+.realtime-spinner {
+    border: 2px solid var(--azul-claro);
+    border-top: 2px solid var(--azul);
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    animation: spin 1s linear infinite;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 0.5rem;
+}
+
+        /* Navbar */
+        .navbar {
+            background: var(--azul);
+            color: var(--branco);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(28, 46, 74, 0.1);
+            border-bottom: 3px solid var(--azul-escuro);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo .material-icons {
+            font-size: 2rem;
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background-color: var(--azul-escuro);
+            color: var(--branco);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--azul);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(28, 46, 74, 0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--branco);
+            color: var(--branco);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1400px;
+            margin: 6rem auto 2rem;
+            padding: 0 2rem;
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-card {
+            background: var(--branco);
+            border-radius: 12px;
+            padding: 1.5rem;
+            cursor: pointer;
+            border: 2px solid var(--azul-claro);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(28, 46, 74, 0.05);
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(28, 46, 74, 0.1);
+            border-color: var(--azul);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            background: var(--azul);
+            color: var(--branco);
+        }
+
+        .card-body h3 {
+            font-size: 2rem;
+            margin-bottom: 0.25rem;
+            color: var(--azul);
+        }
+
+        .card-body p {
+            color: var(--cinza);
+            margin: 0;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        /* Marcações Table */
+        .marcacoes-table {
+            background: var(--branco);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(28, 46, 74, 0.05);
+            border: 2px solid var(--azul-claro);
+        }
+
+        .table-header {
+            background: var(--azul-claro);
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .table-header h3 {
+            color: var(--azul);
+            font-size: 1.2rem;
+            margin: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: var(--azul-claro);
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            font-size: 0.9rem;
+        }
+
+        th {
+            font-weight: 600;
+            color: var(--azul);
+            font-size: 0.95rem;
+        }
+
+        tr:hover {
+            background-color: var(--azul-claro);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .badge {
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-pendente { 
+            background-color: rgba(255, 193, 7, 0.1); 
+            color: #ff9800;
+            border: 1px solid #ff9800; 
+        }
+        .badge-confirmado { 
+            background-color: rgba(76, 175, 80, 0.1); 
+            color: #4caf50;
+            border: 1px solid #4caf50; 
+        }
+        .badge-cancelado { 
+            background-color: rgba(244, 67, 54, 0.1); 
+            color: #f44336;
+            border: 1px solid #f44336; 
+        }
+        .badge-concluido { 
+            background-color: var(--azul-claro); 
+            color: var(--azul);
+            border: 1px solid var(--azul); 
+        }
+
+        .actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .action-btn {
+            padding: 0.5rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            border-radius: 6px;
+            color: var(--cinza);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .action-btn:hover {
+            background-color: var(--azul-claro);
+            color: var(--azul);
+        }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(28, 46, 74, 0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 2rem;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Modal Content */
+        .modal {
+            background: var(--branco);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlideIn 0.4s ease;
+            box-shadow: 0 20px 60px rgba(28, 46, 74, 0.3);
+            border: 3px solid var(--azul);
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 2px solid var(--azul-claro);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--azul);
+            color: var(--branco);
+            border-radius: 13px 13px 0 0;
+        }
+
+        .modal-header h2 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .close-modal {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: var(--branco);
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--azul);
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--azul-claro);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            background: var(--branco);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--azul);
+            box-shadow: 0 0 0 3px rgba(28, 46, 74, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid var(--azul-claro);
+        }
+
+        .btn-secondary {
+            background: var(--cinza-claro);
+            color: var(--cinza-escuro);
+            border: 2px solid var(--cinza-claro);
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+            border-color: #e0e0e0;
+            transform: translateY(-1px);
+        }
+
+        /* Tabs */
+        .modal-tabs {
+            display: flex;
+            border-bottom: 2px solid var(--azul-claro);
+            margin-bottom: 2rem;
+            overflow-x: auto;
+            background: var(--branco);
+            border-radius: 8px 8px 0 0;
+        }
+
+        .tab {
+            padding: 1rem 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--cinza);
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .tab:hover {
+            color: var(--azul);
+            background: var(--azul-claro);
+        }
+
+        .tab.active {
+            color: var(--azul);
+            border-bottom-color: var(--azul);
+            background: var(--azul-claro);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Client List */
+        .client-list {
+            max-height: 400px;
+            overflow-y: auto;
+            border: 2px solid var(--azul-claro);
+            border-radius: 8px;
+            padding: 1rem;
+            background: var(--branco);
+        }
+
+        .client-item {
+            padding: 1rem;
+            border: 2px solid var(--azul-claro);
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--branco);
+            transition: all 0.3s ease;
+        }
+
+        .client-item:hover {
+            background: var(--azul-claro);
+            border-color: var(--azul);
+            transform: translateX(5px);
+        }
+
+        .client-info h4 {
+            margin-bottom: 0.25rem;
+            font-size: 0.95rem;
+            color: var(--azul);
+            font-weight: 600;
+        }
+
+        .client-info p {
+            color: var(--cinza);
+            margin: 0;
+            font-size: 0.85rem;
+        }
+
+        /* Statistics */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--branco);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid var(--azul-claro);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(28, 46, 74, 0.05);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--azul);
+            box-shadow: 0 8px 25px rgba(28, 46, 74, 0.1);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--azul);
+        }
+
+        .stat-label {
+            color: var(--cinza);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--azul);
+            color: var(--branco);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            display: none;
+            align-items: center;
+            gap: 0.75rem;
+            z-index: 3000;
+            animation: slideIn 0.3s ease;
+            max-width: 350px;
+            box-shadow: 0 10px 30px rgba(28, 46, 74, 0.2);
+            border: 2px solid var(--branco);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100%) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0) translateY(0);
+            }
+        }
+
+        /* Calendar */
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 2px;
+            background: var(--branco);
+            border: 2px solid var(--azul-claro);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .calendar-header {
+            padding: 1rem;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            background: var(--azul-claro);
+            color: var(--azul);
+            border-bottom: 2px solid var(--azul-claro);
+        }
+
+        .calendar-day {
+            padding: 1rem;
+            text-align: center;
+            border: 2px solid var(--azul-claro);
+            font-size: 0.9rem;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: var(--branco);
+            transition: all 0.3s ease;
+        }
+
+        .calendar-day.has-marcacao {
+            background: var(--azul-claro);
+            cursor: pointer;
+            font-weight: 700;
+            color: var(--azul);
+        }
+
+        .calendar-day.has-marcacao:hover {
+            background: var(--azul);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .calendar-day.today {
+            background: var(--azul);
+            color: white;
+            font-weight: 700;
+            border-color: var(--azul);
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--azul-claro);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--azul);
+            border-radius: 10px;
+            border: 2px solid var(--azul-claro);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--azul-escuro);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .dashboard-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+            
+            .logo h1 {
+                font-size: 1.2rem;
+            }
+            
+            .container {
+                margin-top: 5rem;
+                padding: 0 1rem;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .quick-actions {
+                flex-direction: column;
+            }
+            
+            .quick-actions .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .table-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .table-header .btn {
+                width: 100%;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal {
+                max-width: 95%;
+                margin: 1rem;
+            }
+            
+            .calendar-day {
+                min-height: 60px;
+                padding: 0.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .modal-header h2 {
+                font-size: 1.1rem;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .form-actions .btn {
+                width: 100%;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .calendar-day {
+                min-height: 50px;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Status Colors for Status */
+        .status-pendente {
+            color: #ff9800;
+            font-weight: 600;
+        }
+        
+        .status-confirmado {
+            color: #4caf50;
+            font-weight: 600;
+        }
+        
+        .status-cancelado {
+            color: #f44336;
+            font-weight: 600;
+        }
+        
+        .status-concluido {
+            color: var(--azul);
+            font-weight: 600;
+        }
+
+        /* Search Bar */
+        .search-container {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 3rem;
+            border: 2px solid var(--azul-claro);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            background: var(--branco);
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--azul);
+            box-shadow: 0 0 0 3px rgba(28, 46, 74, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--azul);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--cinza);
+        }
+
+        .empty-state .material-icons {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: var(--azul-claro);
+        }
+
+        .empty-state h3 {
+            color: var(--azul);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            border: 3px solid var(--azul-claro);
+            border-top: 3px solid var(--azul);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 2rem auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            
+            <h1>OX4 - Sistema de Marcações</h1>
+        </div>
+        <div class="nav-controls">
+            {% if user.is_authenticated %}
+            <div class="user-info">
+                <i class="material-icons">account_circle</i>
+                <span>Olá, {{ user.username }}</span>
+            </div>
+            <button class="btn btn-outline" onclick="showModal('notificationsModal')">
+                <i class="material-icons">notifications</i>
+                <span class="badge" style="background: #f44336; color: white; margin-left: 0.25rem;" id="notificationCount">0</span>
+            </button>
+            <a href="{% url 'logout' %}" class="btn btn-outline">
+                <i class="material-icons">logout</i> Sair
+            </a>
+            {% else %}
+            <a href="{% url 'login' %}" class="btn btn-primary">
+                <i class="material-icons">login</i> Login
+            </a>
+            {% endif %}
+        </div>
+    </nav>
+
+    {% if user.is_authenticated %}
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Dashboard Stats -->
+        <div class="dashboard-grid">
+            <div class="dashboard-card" onclick="showModal('newMarcacaoModal')">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="material-icons">add_circle</i>
+                    </div>
+                    <div class="card-body">
+                        <h3 id="todayMarcacoes">{{ marcacoes_hoje_count }}</h3>
+                        <p>Marcações Hoje</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-card" onclick="showModal('clientsModal')">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="material-icons">people</i>
+                    </div>
+                    <div class="card-body">
+                        <h3 id="totalClients">{{ total_clientes }}</h3>
+                        <p>Clientes Cadastrados</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-card" onclick="showModal('reportsModal')">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="material-icons">assessment</i>
+                    </div>
+                    <div class="card-body">
+                        <h3 id="monthlyRevenue">{{ faturamento_mensal }} Kz</h3>
+                        <p>Faturamento Mensal</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-card" onclick="showModal('pendentesModal')">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="material-icons">schedule</i>
+                    </div>
+                    <div class="card-body">
+                        <h3 id="pendingConfirmations">{{ confirmacoes_pendentes }}</h3>
+                        <p>Confirmações Pendentes</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <button class="btn btn-primary" onclick="showModal('newMarcacaoModal')">
+                <i class="material-icons">add</i> Nova Marcação
+            </button>
+            <button class="btn btn-primary" onclick="showModal('newClientModal')">
+                <i class="material-icons">person_add</i> Novo Cliente
+            </button>
+            <button class="btn btn-primary" onclick="showModal('calendarModal')">
+                <i class="material-icons">calendar_today</i> Calendário
+            </button>
+            <button class="btn btn-primary" onclick="showModal('servicesModal')">
+                <i class="material-icons">build</i> Serviços
+            </button>
+        </div>
+
+        <!-- Marcações do Dia -->
+        <div class="marcacoes-table">
+            <div class="table-header">
+                <h3>Marcacões de Hoje</h3>
+                <button class="btn btn-primary" onclick="showModal('newMarcacaoModal')">
+                    <i class="material-icons">add</i> Adicionar
+                </button>
+            </div>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Horário</th>
+                            <th>Cliente</th>
+                            <th>Tipo de Serviço</th>
+                            <th>Valor</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="marcacoesTable">
+                        {% if marcacoes_hoje %}
+                            {% for marcacao in marcacoes_hoje %}
+                            <tr>
+                                <td style="font-weight: 600; color: var(--azul);">{{ marcacao.hora_marcacao }}</td>
+                                <td>
+                                    <div style="font-weight: 600;">{{ marcacao.cliente.nome }}</div>
+                                    <div style="color: var(--cinza); font-size: 0.8rem;">{{ marcacao.cliente.telefone }}</div>
+                                </td>
+                                <td>{{ marcacao.tipo_servico.nome }}</td>
+                                <td style="font-weight: 600; color: var(--azul);">{{ marcacao.valor }} Kz</td>
+                                <td><span class="badge badge-{{ marcacao.status }}">{{ marcacao.get_status_display }}</span></td>
+                                <td>
+                                    <div class="actions">
+                                        <button class="action-btn" onclick="viewMarcacaoDetails({{ marcacao.id }})" title="Ver detalhes">
+                                            <i class="material-icons">visibility</i>
+                                        </button>
+                                        {% if marcacao.status == 'pendente' %}
+                                        <button class="action-btn" onclick="confirmMarcacaoFromTable({{ marcacao.id }})" title="Confirmar" style="color: #4caf50;">
+                                            <i class="material-icons">check</i>
+                                        </button>
+                                        <button class="action-btn" onclick="cancelMarcacaoFromTable({{ marcacao.id }})" title="Cancelar" style="color: #f44336;">
+                                            <i class="material-icons">cancel</i>
+                                        </button>
+                                        {% endif %}
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                        <tr>
+                            <td colspan="6" class="empty-state">
+                                <i class="material-icons">event_note</i>
+                                <h3>Nenhuma marcação para hoje</h3>
+                                <p>Comece criando uma nova marcação</p>
+                            </td>
+                        </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    {% else %}
+
+    <!-- Login Required Message -->
+    <div class="container" style="text-align: center; padding-top: 10rem;">
+        <div style="background: var(--azul-claro); padding: 3rem; border-radius: 16px; border: 3px solid var(--azul); max-width: 500px; margin: 0 auto;">
+            <i class="material-icons" style="font-size: 4rem; color: var(--azul); margin-bottom: 1rem;">lock</i>
+            <h2 style="color: var(--azul); margin-bottom: 1rem;">Acesso Restrito</h2>
+            <p style="color: var(--cinza); margin-bottom: 2rem;">Faça login para acessar o sistema de marcações</p>
+            <a href="{% url 'login' %}" class="btn btn-primary" style="padding: 1rem 2rem;">
+                <i class="material-icons">login</i> Fazer Login
+            </a>
+        </div>
+    </div>
+    {% endif %}
+
+    
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="material-icons">check_circle</i>
+        <span id="toastMessage">Operação realizada com sucesso!</span>
+    </div>
+
+    {% if user.is_authenticated %}
+    <!-- MODAIS -->
+    
+    <!-- Modal 1: Nova Marcação (CORRIGIDO) -->
+    <div class="modal-overlay" id="newMarcacaoModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2><i class="material-icons">add_circle</i> Nova Marcação</h2>
+                <button class="close-modal" onclick="closeModal('newMarcacaoModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="marcacaoForm" method="POST" action="{% url 'marcacao_create' %}">
+                    {% csrf_token %}
+                    <div class="modal-tabs">
+                        <button type="button" class="tab active" onclick="switchTab('marcacao', 'clientTab')">Cliente</button>
+                        <button type="button" class="tab" onclick="switchTab('marcacao', 'serviceTab')">Serviço</button>
+                        <button type="button" class="tab" onclick="switchTab('marcacao', 'confirmTab')">Confirmar</button>
+                    </div>
+
+                    <div id="marcacao-clientTab" class="tab-content active">
+                        <div class="form-group">
+                            <label>Buscar Cliente</label>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <input type="text" class="form-control" id="searchClient" placeholder="Nome ou telefone" 
+                                       onkeyup="searchClients(this.value)">
+                                <button type="button" class="btn btn-primary" onclick="showModal('newClientModal')" style="white-space: nowrap;">
+                                    <i class="material-icons">person_add</i> Novo
+                                </button>
+                            </div>
+                        </div>
+                        <div class="client-list" id="clientSearchResults">
+                            <div class="empty-state">
+                                <i class="material-icons">search</i>
+                                <p>Digite o nome ou telefone do cliente</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="marcacao-serviceTab" class="tab-content">
+                        <div class="form-group">
+                            <label>Cliente *</label>
+                            <select class="form-control" id="clienteSelect" name="cliente" required>
+                                <option value="">Selecione um cliente</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Tipo de Serviço *</label>
+                            <select class="form-control" id="serviceType" name="tipo_servico" required 
+                                    onchange="atualizarValorServico(this)">
+                                <option value="">Selecione um serviço</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Data</label>
+                                <input type="date" class="form-control" id="marcacaoDate" name="data_marcacao" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Horário</label>
+                                <input type="time" class="form-control" id="marcacaoTime" name="hora_marcacao" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Origem</label>
+                                <input type="text" class="form-control" id="marcacaoOrigin" name="origem" required placeholder="Ex: Luanda, Talatona">
+                            </div>
+                            <div class="form-group">
+                                <label>Destino</label>
+                                <input type="text" class="form-control" id="marcacaoDestination" name="destino" required placeholder="Ex: Benguela, Lobito">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Valor (Kz)</label>
+                                <input type="number" class="form-control" id="marcacaoValue" name="valor" required min="0" step="100">
+                            </div>
+                            <div class="form-group">
+                                <label>Status</label>
+                                <select class="form-control" id="marcacaoStatus" name="status">
+                                    <option value="pendente">Pendente</option>
+                                    <option value="confirmado">Confirmado</option>
+                                    <option value="concluido">Concluído</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Observações</label>
+                            <textarea class="form-control" id="marcacaoNotes" name="observacoes" rows="3" placeholder="Detalhes importantes sobre a marcação..."></textarea>
+                        </div>
+                    </div>
+
+                    <div id="marcacao-confirmTab" class="tab-content">
+                        <div style="background: var(--azul-claro); padding: 1.5rem; border-radius: 12px; margin-bottom: 1.5rem; border: 2px solid var(--azul);">
+                            <h4 style="margin-bottom: 1rem; color: var(--azul); display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="material-icons">summarize</i> Resumo da Marcação
+                            </h4>
+                            <div id="marcacaoSummary" class="form-group">
+                                <p>Preencha os dados nos passos anteriores</p>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="closeModal('newMarcacaoModal')">Cancelar</button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="material-icons">save</i> Confirmar Marcação
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Novo Cliente -->
+    <div class="modal-overlay" id="newClientModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2><i class="material-icons">person_add</i> Cadastrar Novo Cliente</h2>
+                <button class="close-modal" onclick="closeModal('newClientModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form method="POST" action="{% url 'cliente_create' %}">
+                    {% csrf_token %}
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nome Completo *</label>
+                            <input type="text" class="form-control" name="nome" required placeholder="Ex: João Silva">
+                        </div>
+                        <div class="form-group">
+                            <label>Telefone *</label>
+                            <input type="tel" class="form-control" name="telefone" required placeholder="Ex: 923 456 789">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>BI/Passaporte</label>
+                            <input type="text" class="form-control" name="bi_passaporte" placeholder="Número do documento">
+                        </div>
+                        <div class="form-group">
+                            <label>E-mail</label>
+                            <input type="email" class="form-control" name="email" placeholder="exemplo@email.com">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Endereço</label>
+                        <input type="text" class="form-control" name="endereco" placeholder="Endereço completo">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tipo de Cliente</label>
+                            <select class="form-control" name="tipo">
+                                <option value="regular">Regular</option>
+                                <option value="vip">VIP</option>
+                                <option value="empresa">Empresa</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Data de Cadastro</label>
+                            <input type="date" class="form-control" name="data_cadastro" value="{{ hoje|date:'Y-m-d' }}">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Observações</label>
+                        <textarea class="form-control" name="observacoes" rows="3" placeholder="Observações sobre o cliente..."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('newClientModal')">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="material-icons">save</i> Salvar Cliente
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Lista de Clientes -->
+    <div class="modal-overlay" id="clientsModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2><i class="material-icons">people</i> Clientes Cadastrados</h2>
+                <button class="close-modal" onclick="closeModal('clientsModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="search-container">
+                    <i class="material-icons search-icon">search</i>
+                    <input type="text" class="search-input" placeholder="Buscar cliente por nome, telefone ou email..." 
+                           onkeyup="filterClients(this.value)">
+                </div>
+                <div class="client-list" id="clientsList">
+                    {% for cliente in clientes_list %}
+                    <div class="client-item">
+                        <div class="client-info">
+                            <h4>{{ cliente.nome }}</h4>
+                            <p>{{ cliente.telefone }} {% if cliente.email %}• {{ cliente.email }}{% endif %}</p>
+                            <div style="display: flex; gap: 0.5rem; margin-top: 0.25rem;">
+                                <small style="background: {% if cliente.tipo == 'vip' %}#4caf50{% elif cliente.tipo == 'empresa' %}#2196f3{% else %}#757575{% endif %}; color: white; padding: 0.2rem 0.5rem; border-radius: 10px; font-size: 0.7rem;">
+                                    {{ cliente.get_tipo_display }}
+                                </small>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button class="action-btn" onclick="viewClientDetails({{ cliente.id }})" title="Ver detalhes">
+                                <i class="material-icons">visibility</i>
+                            </button>
+                            <button class="btn btn-primary" onclick="selectClientForMarcacao({{ cliente.id }})" style="padding: 0.5rem 1rem;">
+                                <i class="material-icons">add</i> Marcar
+                            </button>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="empty-state">
+                        <i class="material-icons">people</i>
+                        <h3>Nenhum cliente encontrado</h3>
+                        <p>Comece cadastrando um novo cliente</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 4: Detalhes da Marcação -->
+    <div class="modal-overlay" id="marcacaoDetailModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2><i class="material-icons">event</i> Detalhes da Marcação</h2>
+                <button class="close-modal" onclick="closeModal('marcacaoDetailModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="marcacaoDetailContent">
+                    <div class="spinner"></div>
+                </div>
+                <div class="form-actions" id="marcacaoActions">
+                    <!-- Actions will be loaded dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 5: Calendário -->
+    <div class="modal-overlay" id="calendarModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2><i class="material-icons">calendar_today</i> Calendário de Marcações</h2>
+                <button class="close-modal" onclick="closeModal('calendarModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <h3 id="currentMonth" style="color: var(--azul); font-size: 1.4rem;"></h3>
+                    <div>
+                        <button class="btn btn-secondary" onclick="prevMonth()"><i class="material-icons">chevron_left</i></button>
+                        <button class="btn btn-secondary" onclick="nextMonth()"><i class="material-icons">chevron_right</i></button>
+                    </div>
+                </div>
+                <div id="calendarGrid" class="calendar-grid">
+                    <!-- Calendar will be generated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 6: Serviços (CORRIGIDO) -->
+    <div class="modal-overlay" id="servicesModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2><i class="material-icons">build</i> Serviços Disponíveis</h2>
+                <button class="close-modal" onclick="closeModal('servicesModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="margin-bottom: 1.5rem; display: flex; gap: 1rem;">
+                    <button class="btn btn-primary" onclick="showModal('newServiceModal')">
+                        <i class="material-icons">add</i> Novo Serviço
+                    </button>
+                    <div style="flex: 1;">
+                        <input type="text" class="form-control" id="searchServices" 
+                               placeholder="Buscar serviço..." onkeyup="filterServices(this.value)">
+                    </div>
+                </div>
+                <div id="servicesList" class="client-list">
+                    <!-- Serviços serão carregados via AJAX -->
+                    <div class="spinner" id="servicesSpinner"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 7: Novo Serviço -->
+    <div class="modal-overlay" id="newServiceModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2><i class="material-icons">add_circle</i> Novo Serviço</h2>
+                <button class="close-modal" onclick="closeModal('newServiceModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form method="POST" action="{% url 'tipo_servico_create' %}">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label>Nome do Serviço *</label>
+                        <input type="text" class="form-control" name="nome" required placeholder="Ex: Transporte de Mercadorias">
+                    </div>
+                    <div class="form-group">
+                        <label>Descrição</label>
+                        <textarea class="form-control" name="descricao" rows="3" placeholder="Descrição detalhada do serviço..."></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Preço Base (Kz)</label>
+                            <input type="number" class="form-control" name="preco_base" step="100" placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label>Duração Estimada (horas)</label>
+                            <input type="number" class="form-control" name="duracao_estimada" min="1" placeholder="1">
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal('newServiceModal')">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="material-icons">save</i> Salvar Serviço
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 8: Relatórios -->
+    <div class="modal-overlay" id="reportsModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2><i class="material-icons">assessment</i> Relatórios</h2>
+                <button class="close-modal" onclick="closeModal('reportsModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-tabs">
+                    <button class="tab active" onclick="switchTab('reports', 'dailyTab')">Diário</button>
+                    <button class="tab" onclick="switchTab('reports', 'monthlyTab')">Mensal</button>
+                    <button class="tab" onclick="switchTab('reports', 'annualTab')">Anual</button>
+                </div>
+
+                <div id="reports-dailyTab" class="tab-content active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="dailyMarcacoes">{{ marcacoes_hoje_count }}</div>
+                            <div class="stat-label">Marcações Hoje</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="dailyRevenue">{{ faturamento_diario }} Kz</div>
+                            <div class="stat-label">Faturamento Diário</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="dailyCancellations">{{ cancelamentos_diarios }}</div>
+                            <div class="stat-label">Cancelamentos</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <h4 style="color: var(--azul); margin-bottom: 1rem;">Marcações de Hoje</h4>
+                        <div id="dailyDetails" class="client-list" style="max-height: 300px;">
+                            {% if marcacoes_hoje %}
+                                {% for marcacao in marcacoes_hoje %}
+                                <div class="client-item">
+                                    <div class="client-info">
+                                        <h4>{{ marcacao.cliente.nome }}</h4>
+                                        <p>{{ marcacao.hora_marcacao }} - {{ marcacao.tipo_servico.nome }}</p>
+                                        <div style="display: flex; gap: 1rem; margin-top: 0.5rem;">
+                                            <small style="color: var(--azul); font-weight: 600;">
+                                                {{ marcacao.valor }} Kz
+                                            </small>
+                                            <span class="badge badge-{{ marcacao.status }}">{{ marcacao.get_status_display }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            {% else %}
+                            <div class="empty-state">
+                                <i class="material-icons">analytics</i>
+                                <p>Nenhuma marcação hoje</p>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <div id="reports-monthlyTab" class="tab-content">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="monthlyMarcacoes">{{ total_marcacoes_mes }}</div>
+                            <div class="stat-label">Marcações Mensais</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="monthlyTotalRevenue">{{ faturamento_mensal }} Kz</div>
+                            <div class="stat-label">Faturamento Total</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="monthlyNewClients">{{ novos_clientes_mes }}</div>
+                            <div class="stat-label">Novos Clientes</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="reports-annualTab" class="tab-content">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="annualMarcacoes">{{ total_marcacoes }}</div>
+                            <div class="stat-label">Marcações Anuais</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="annualRevenue">{{ faturamento_mensal }} Kz</div>
+                            <div class="stat-label">Faturamento Anual</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="annualGrowth">15%</div>
+                            <div class="stat-label">Crescimento</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 9: Notificações (CORRIGIDO) -->
+    <div class="modal-overlay" id="notificationsModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2><i class="material-icons">notifications</i> Notificações</h2>
+                <button class="close-modal" onclick="closeModal('notificationsModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="notificationsList" class="client-list">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 10: Marcações Pendentes (CORRIGIDO) -->
+    <div class="modal-overlay" id="pendentesModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2><i class="material-icons">schedule</i> Marcações Pendentes</h2>
+                <button class="close-modal" onclick="closeModal('pendentesModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="pendentesList" class="client-list">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <script>
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set today's date in form
+            const today = new Date().toISOString().split('T')[0];
+            const marcacaoDate = document.getElementById('marcacaoDate');
+            if (marcacaoDate) {
+                marcacaoDate.value = today;
+                marcacaoDate.min = today;
+            }
+            
+            // Load initial data
+            updateNotificationsCount();
+            
+            // Add event listeners for form updates
+            const formElements = ['marcacaoDate', 'marcacaoTime', 'serviceType', 'marcacaoOrigin', 'marcacaoDestination', 'marcacaoValue', 'marcacaoNotes', 'marcacaoStatus', 'clienteSelect'];
+            formElements.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.addEventListener('change', updateMarcacaoSummary);
+                }
+            });
+            
+            // Initialize calendar if needed
+            if (document.getElementById('calendarGrid')) {
+                renderCalendar();
+            }
+        });
+
+        // ========== MODAL FUNCTIONS ==========
+        function showModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            
+            if (modalId === 'newMarcacaoModal') {
+                switchTab('marcacao', 'clientTab');
+                // Set today's date
+                const today = new Date().toISOString().split('T')[0];
+                const marcacaoDate = document.getElementById('marcacaoDate');
+                if (marcacaoDate) {
+                    marcacaoDate.value = today;
+                    marcacaoDate.min = today;
+                }
+                
+                // Load clients and services for the form
+                carregarClientesParaDropdown();
+                carregarServicosParaDropdown();
+            }
+            
+            if (modalId === 'servicesModal') {
+                carregarServicos();
+            }
+            
+            if (modalId === 'notificationsModal') {
+                carregarNotificacoes();
+            }
+            
+            if (modalId === 'pendentesModal') {
+                carregarPendentes();
+            }
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function switchTab(modal, tabName) {
+            // Hide all tabs
+            const modalId = event.target.closest('.modal').querySelector('.modal-tabs').dataset.modal || modal;
+            document.querySelectorAll(`#${modalId}-clientTab, #${modalId}-serviceTab, #${modalId}-confirmTab, #${modalId}-dailyTab, #${modalId}-monthlyTab, #${modalId}-annualTab`).forEach(tab => {
+                if (tab) tab.classList.remove('active');
+            });
+            
+            // Show selected tab
+            const tabElement = document.getElementById(`${modalId}-${tabName}`);
+            if (tabElement) {
+                tabElement.classList.add('active');
+            }
+            
+            // Update tab buttons
+            const modalElement = event.target.closest('.modal');
+            if (modalElement) {
+                modalElement.querySelectorAll('.tab').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                event.target.classList.add('active');
+            }
+        }
+
+        // ========== CLIENT FUNCTIONS ==========
+        async function searchClients(query) {
+            if (!query.trim()) {
+                document.getElementById('clientSearchResults').innerHTML = `
+                    <div class="empty-state">
+                        <i class="material-icons">search</i>
+                        <p>Digite o nome ou telefone do cliente</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/api/clientes/search/?q=${encodeURIComponent(query)}`);
+                const data = await response.json();
+                
+                const container = document.getElementById('clientSearchResults');
+                container.innerHTML = '';
+                
+                if (data.results.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <i class="material-icons">search</i>
+                            <p>Nenhum cliente encontrado</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                data.results.forEach(client => {
+                    const div = document.createElement('div');
+                    div.className = 'client-item';
+                    div.innerHTML = `
+                        <div class="client-info">
+                            <h4>${client.nome}</h4>
+                            <p>${client.telefone} ${client.email ? '• ' + client.email : ''}</p>
+                            <small style="color: var(--azul);">${client.tipo}</small>
+                        </div>
+                        <button class="btn btn-primary" onclick="selectClient(${client.id}, '${client.nome}', '${client.telefone}')" style="padding: 0.5rem 1rem;">
+                            <i class="material-icons">check</i> Selecionar
+                        </button>
+                    `;
+                    container.appendChild(div);
+                });
+            } catch (error) {
+                console.error('Error searching clients:', error);
+            }
+        }
+
+        function selectClient(clientId, clientName, clientPhone) {
+            const clienteSelect = document.getElementById('clienteSelect');
+            if (clienteSelect) {
+                // Find or create option
+                let option = Array.from(clienteSelect.options).find(opt => opt.value == clientId);
+                if (!option) {
+                    option = new Option(`${clientName} - ${clientPhone}`, clientId);
+                    clienteSelect.add(option);
+                }
+                clienteSelect.value = clientId;
+                clienteSelect.dispatchEvent(new Event('change'));
+            }
+            
+            switchTab('marcacao', 'serviceTab');
+            updateMarcacaoSummary();
+        }
+
+        async function carregarClientesParaDropdown() {
+            const select = document.getElementById('clienteSelect');
+            if (!select) return;
+            
+            try {
+                const response = await fetch('/api/clientes/');
+                const data = await response.json();
+                
+                select.innerHTML = '<option value="">Selecione um cliente</option>';
+                data.clientes.forEach(cliente => {
+                    const option = document.createElement('option');
+                    option.value = cliente.id;
+                    option.textContent = `${cliente.nome} - ${cliente.telefone}`;
+                    select.appendChild(option);
+                });
+            } catch (error) {
+                console.error('Erro ao carregar clientes:', error);
+            }
+        }
+
+        function filterClients(query) {
+            const container = document.getElementById('clientsList');
+            const items = container.querySelectorAll('.client-item');
+            
+            items.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                if (text.includes(query.toLowerCase())) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function selectClientForMarcacao(clientId) {
+            closeModal('clientsModal');
+            showModal('newMarcacaoModal');
+            
+            // Precisamos carregar o cliente específico
+            fetch(`/api/clientes/`)
+                .then(response => response.json())
+                .then(data => {
+                    const cliente = data.clientes.find(c => c.id == clientId);
+                    if (cliente) {
+                        selectClient(cliente.id, cliente.nome, cliente.telefone);
+                    }
+                });
+        }
+
+        // ========== SERVIÇOS FUNCTIONS ==========
+        async function carregarServicos() {
+            const servicesList = document.getElementById('servicesList');
+            const spinner = document.getElementById('servicesSpinner');
+            
+            if (spinner) spinner.style.display = 'block';
+            servicesList.innerHTML = '';
+            
+            try {
+                const response = await fetch('/api/servicos/json/');
+                const data = await response.json();
+                
+                if (spinner) spinner.style.display = 'none';
+                
+                if (!data.servicos || data.servicos.length === 0) {
+                    servicesList.innerHTML = `
+                        <div class="empty-state">
+                            <i class="material-icons">build</i>
+                            <h3>Nenhum serviço cadastrado</h3>
+                            <p>Adicione os serviços que sua empresa oferece</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                let html = '';
+                data.servicos.forEach(servico => {
+                    html += `
+                        <div class="client-item">
+                            <div class="client-info">
+                                <h4>${servico.nome}</h4>
+                                <p>${servico.descricao || 'Sem descrição'}</p>
+                                <div style="display: flex; gap: 1rem; margin-top: 0.5rem;">
+                                    <small style="color: var(--azul);">
+                                        <i class="material-icons" style="font-size: 0.8rem;">attach_money</i>
+                                        ${servico.preco_base} Kz
+                                    </small>
+                                    <small style="color: var(--azul);">
+                                        <i class="material-icons" style="font-size: 0.8rem;">schedule</i>
+                                        ${servico.duracao_estimada}h
+                                    </small>
+                                </div>
+                            </div>
+                            <button class="action-btn" onclick="editarServico(${servico.id})" title="Editar">
+                                <i class="material-icons">edit</i>
+                            </button>
+                        </div>
+                    `;
+                });
+                
+                servicesList.innerHTML = html;
+            } catch (error) {
+                console.error('Erro ao carregar serviços:', error);
+                if (spinner) spinner.style.display = 'none';
+                servicesList.innerHTML = `
+                    <div class="empty-state">
+                        <i class="material-icons">error</i>
+                        <h3>Erro ao carregar serviços</h3>
+                        <p>Tente novamente mais tarde</p>
+                    </div>
+                `;
+            }
+        }
+
+        async function carregarServicosParaDropdown() {
+            const select = document.getElementById('serviceType');
+            if (!select) return;
+            
+            try {
+                const response = await fetch('/api/servicos/json/');
+                const data = await response.json();
+                
+                select.innerHTML = '<option value="">Selecione um serviço</option>';
+                if (data.servicos) {
+                    data.servicos.forEach(servico => {
+                        const option = document.createElement('option');
+                        option.value = servico.id;
+                        option.textContent = `${servico.nome} - ${servico.preco_base} Kz`;
+                        option.dataset.preco = servico.preco_base;
+                        select.appendChild(option);
+                    });
+                }
+            } catch (error) {
+                console.error('Erro ao carregar serviços:', error);
+            }
+        }
+
+        function atualizarValorServico(select) {
+            const selectedOption = select.options[select.selectedIndex];
+            const precoBase = selectedOption.dataset.preco || 0;
+            
+            const valorField = document.getElementById('marcacaoValue');
+            if (valorField && !valorField.value) {
+                valorField.value = precoBase;
+                valorField.dispatchEvent(new Event('change'));
+            }
+        }
+
+        function filterServices(query) {
+            const container = document.getElementById('servicesList');
+            const items = container.querySelectorAll('.client-item');
+            
+            items.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                if (text.includes(query.toLowerCase())) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        function editarServico(serviceId) {
+            alert(`Editar serviço ID: ${serviceId}`);
+        }
+
+        // ========== MARCAÇÃO FUNCTIONS ==========
+        function updateMarcacaoSummary() {
+            const date = document.getElementById('marcacaoDate')?.value;
+            const time = document.getElementById('marcacaoTime')?.value;
+            const serviceType = document.getElementById('serviceType');
+            const service = serviceType ? serviceType.options[serviceType.selectedIndex]?.text : '';
+            const origin = document.getElementById('marcacaoOrigin')?.value;
+            const destination = document.getElementById('marcacaoDestination')?.value;
+            const value = document.getElementById('marcacaoValue')?.value;
+            const notes = document.getElementById('marcacaoNotes')?.value;
+            const status = document.getElementById('marcacaoStatus')?.value;
+            const clienteSelect = document.getElementById('clienteSelect');
+            const clientName = clienteSelect ? clienteSelect.options[clienteSelect.selectedIndex]?.text : '';
+            
+            if (clientName && clientName !== 'Selecione um cliente') {
+                const statusText = {
+                    'pendente': 'Pendente',
+                    'confirmado': 'Confirmado',
+                    'concluido': 'Concluído'
+                }[status] || 'Pendente';
+                
+                document.getElementById('marcacaoSummary').innerHTML = `
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+                        <div>
+                            <strong style="color: var(--azul); display: block; margin-bottom: 0.25rem;">Cliente</strong>
+                            <span>${clientName}</span>
+                        </div>
+                        <div>
+                            <strong style="color: var(--azul); display: block; margin-bottom: 0.25rem;">Data e Hora</strong>
+                            <span>${date} às ${time}</span>
+                        </div>
+                        <div>
+                            <strong style="color: var(--azul); display: block; margin-bottom: 0.25rem;">Serviço</strong>
+                            <span>${service || 'Não selecionado'}</span>
+                        </div>
+                        <div>
+                            <strong style="color: var(--azul); display: block; margin-bottom: 0.25rem;">Origem → Destino</strong>
+                            <span>${origin} → ${destination}</span>
+                        </div>
+                        <div>
+                            <strong style="color: var(--azul); display: block; margin-bottom: 0.25rem;">Valor</strong>
+                            <span>${value || 0} Kz</span>
+                        </div>
+                        <div>
+                            <strong style="color: var(--azul); display: block; margin-bottom: 0.25rem;">Status</strong>
+                            <span class="badge badge-${status}">${statusText}</span>
+                        </div>
+                        ${notes ? `
+                        <div style="grid-column: 1 / -1;">
+                            <strong style="color: var(--azul); display: block; margin-bottom: 0.25rem;">Observações</strong>
+                            <span>${notes}</span>
+                        </div>
+                        ` : ''}
+                    </div>
+                `;
+            } else {
+                document.getElementById('marcacaoSummary').innerHTML = `
+                    <p style="color: var(--cinza); text-align: center;">
+                        Selecione um cliente no primeiro passo
+                    </p>
+                `;
+            }
+        }
+
+        // ========== PENDENTES FUNCTIONS ==========
+        async function carregarPendentes() {
+            const container = document.getElementById('pendentesList');
+            container.innerHTML = '<div class="spinner"></div>';
+            
+            try {
+                const response = await fetch('/api/marcacoes/pendentes/');
+                const data = await response.json();
+                
+                container.innerHTML = '';
+                
+                if (!data.pendentes || data.pendentes.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <i class="material-icons">check_circle</i>
+                            <h3>Todas as marcações confirmadas!</h3>
+                            <p>Não há marcações pendentes</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                data.pendentes.forEach(pendente => {
+                    const div = document.createElement('div');
+                    div.className = 'client-item';
+                    div.innerHTML = `
+                        <div class="client-info">
+                            <h4>${pendente.cliente}</h4>
+                            <p>${pendente.data} às ${pendente.hora}</p>
+                            <div style="display: flex; gap: 1rem; margin-top: 0.5rem;">
+                                <small style="color: var(--azul);">
+                                    <i class="material-icons" style="font-size: 0.8rem;">location_on</i>
+                                    ${pendente.origem} → ${pendente.destino}
+                                </small>
+                                <small style="color: var(--azul); font-weight: 600;">
+                                    ${pendente.valor} Kz
+                                </small>
+                            </div>
+                            ${pendente.observacoes ? `<p style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--cinza);">${pendente.observacoes}</p>` : ''}
+                        </div>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button class="btn btn-primary" onclick="confirmMarcacaoFromModal(${pendente.id})" style="padding: 0.5rem 1rem;">
+                                <i class="material-icons">check</i> Confirmar
+                            </button>
+                            <button class="btn" onclick="cancelMarcacaoFromModal(${pendente.id})" style="background: #ffebee; color: #f44336; border-color: #f44336; padding: 0.5rem 1rem;">
+                                <i class="material-icons">cancel</i> Cancelar
+                            </button>
+                        </div>
+                    `;
+                    container.appendChild(div);
+                });
+            } catch (error) {
+                console.error('Erro ao carregar pendentes:', error);
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="material-icons">error</i>
+                        <h3>Erro ao carregar</h3>
+                        <p>Tente novamente</p>
+                    </div>
+                `;
+            }
+        }
+
+        async function confirmMarcacaoFromModal(marcacaoId) {
+            if (confirm('Confirmar esta marcação?')) {
+                try {
+                    const response = await fetch(`/api/marcacoes/${marcacaoId}/status/`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                            'X-CSRFToken': getCookie('csrftoken')
+                        },
+                        body: 'status=confirmado'
+                    });
+                    
+                    const data = await response.json();
+                    if (data.success) {
+                        showToast('Marcação confirmada!');
+                        carregarPendentes();
+                        updatePendingCount();
+                    }
+                } catch (error) {
+                    console.error('Error confirming marcacao:', error);
+                    showToast('Erro ao confirmar marcação!', 'error');
+                }
+            }
+        }
+
+        async function cancelMarcacaoFromModal(marcacaoId) {
+            if (confirm('Cancelar esta marcação?')) {
+                try {
+                    const response = await fetch(`/api/marcacoes/${marcacaoId}/status/`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                            'X-CSRFToken': getCookie('csrftoken')
+                        },
+                        body: 'status=cancelado'
+                    });
+                    
+                    const data = await response.json();
+                    if (data.success) {
+                        showToast('Marcação cancelada!');
+                        carregarPendentes();
+                        updatePendingCount();
+                    }
+                } catch (error) {
+                    console.error('Error canceling marcacao:', error);
+                    showToast('Erro ao cancelar marcação!', 'error');
+                }
+            }
+        }
+
+        // ========== NOTIFICAÇÕES FUNCTIONS ==========
+        async function carregarNotificacoes() {
+            const container = document.getElementById('notificationsList');
+            container.innerHTML = '<div class="spinner"></div>';
+            
+            try {
+                const response = await fetch('/api/notificacoes/');
+                const data = await response.json();
+                
+                container.innerHTML = '';
+                
+                if (!data.notificacoes || data.notificacoes.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <i class="material-icons">notifications_none</i>
+                            <h3>Nenhuma notificação</h3>
+                            <p>Você está em dia com tudo!</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                data.notificacoes.forEach(notificacao => {
+                    const div = document.createElement('div');
+                    div.className = 'client-item';
+                    div.style.borderLeft = `4px solid ${notificacao.cor}`;
+                    div.style.opacity = notificacao.lida ? '0.8' : '1';
+                    div.style.backgroundColor = notificacao.lida ? 'var(--cinza-claro)' : 'var(--branco)';
+                    
+                    div.innerHTML = `
+                        <div class="client-info">
+                            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                                <i class="material-icons" style="color: ${notificacao.cor};">${notificacao.icone}</i>
+                                <h4 style="color: ${notificacao.cor};">${notificacao.titulo}</h4>
+                            </div>
+                            <p>${notificacao.mensagem}</p>
+                            <small style="color: var(--cinza); display: block; margin-top: 0.5rem;">
+                                <i class="material-icons" style="font-size: 0.8rem;">schedule</i>
+                                ${notificacao.data_criacao}
+                            </small>
+                        </div>
+                        ${!notificacao.lida ? `
+                        <button class="action-btn" onclick="marcarNotificacaoLida(${notificacao.id}, this)" title="Marcar como lida">
+                            <i class="material-icons">check_circle</i>
+                        </button>
+                        ` : ''}
+                    `;
+                    
+                    container.appendChild(div);
+                });
+                
+                // Update notification count
+                const unreadCount = data.notificacoes.filter(n => !n.lida).length;
+                document.getElementById('notificationCount').textContent = unreadCount;
+            } catch (error) {
+                console.error('Erro ao carregar notificações:', error);
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="material-icons">error</i>
+                        <h3>Erro ao carregar notificações</h3>
+                        <p>Tente novamente mais tarde</p>
+                    </div>
+                `;
+            }
+        }
+
+        async function marcarNotificacaoLida(notificacaoId, element) {
+            try {
+                const response = await fetch(`/api/notificacoes/${notificacaoId}/marcar-lida/`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                        'X-CSRFToken': getCookie('csrftoken')
+                    }
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    const item = element.closest('.client-item');
+                    item.style.opacity = '0.8';
+                    item.style.backgroundColor = 'var(--cinza-claro)';
+                    element.remove();
+                    
+                    const currentCount = parseInt(document.getElementById('notificationCount').textContent);
+                    document.getElementById('notificationCount').textContent = Math.max(0, currentCount - 1);
+                }
+            } catch (error) {
+                console.error('Erro ao marcar notificação como lida:', error);
+            }
+        }
+
+        // ========== UTILITY FUNCTIONS ==========
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const messageEl = document.getElementById('toastMessage');
+            
+            toast.style.background = type === 'error' ? 
+                'linear-gradient(135deg, #f44336, #d32f2f)' : 
+                'var(--azul)';
+            messageEl.textContent = message;
+            toast.style.display = 'flex';
+            
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        async function updateNotificationsCount() {
+            try {
+                const response = await fetch('/api/notificacoes/contador/');
+                const data = await response.json();
+                document.getElementById('notificationCount').textContent = data.count;
+            } catch (error) {
+                console.error('Error loading notifications count:', error);
+            }
+        }
+
+        async function updatePendingCount() {
+            try {
+                const response = await fetch('/api/marcacoes/pendentes/');
+                const data = await response.json();
+                const pendingElement = document.getElementById('pendingConfirmations');
+                if (pendingElement) {
+                    pendingElement.textContent = data.total || 0;
+                }
+            } catch (error) {
+                console.error('Error updating pending count:', error);
+            }
+        }
+
+        // ========== CALENDAR FUNCTIONS ==========
+        let currentDate = new Date();
+
+        function renderCalendar() {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            
+            const monthNames = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+            document.getElementById('currentMonth').textContent = `${monthNames[month]} ${year}`;
+            
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+            const daysInMonth = lastDay.getDate();
+            const today = new Date();
+            
+            const container = document.getElementById('calendarGrid');
+            container.innerHTML = '';
+            
+            // Add day headers
+            const days = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+            days.forEach(day => {
+                const div = document.createElement('div');
+                div.className = 'calendar-header';
+                div.textContent = day;
+                container.appendChild(div);
+            });
+            
+            // Add empty cells for days before first day
+            for (let i = 0; i < firstDay.getDay(); i++) {
+                const div = document.createElement('div');
+                div.className = 'calendar-day';
+                container.appendChild(div);
+            }
+            
+            // Add days
+            for (let day = 1; day <= daysInMonth; day++) {
+                const div = document.createElement('div');
+                div.className = 'calendar-day';
+                
+                const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                
+                div.innerHTML = `<strong>${day}</strong>`;
+                
+                // Check if today
+                if (day === today.getDate() && month === today.getMonth() && year === today.getFullYear()) {
+                    div.classList.add('today');
+                }
+                
+                // Example: Mark days with marcações
+                if (day % 5 === 0) { // Just for example
+                    div.classList.add('has-marcacao');
+                    div.innerHTML += `<small style="font-size: 0.7rem; margin-top: 0.25rem;">2 marc.</small>`;
+                    div.onclick = () => alert(`Marcações para ${dateStr}`);
+                }
+                
+                container.appendChild(div);
+            }
+        }
+
+        function prevMonth() {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            renderCalendar();
+        }
+
+        function nextMonth() {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            renderCalendar();
+        }
+
+        // ========== CSRF TOKEN ==========
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        };
+
+        // Auto-refresh notifications every 30 seconds
+        setInterval(updateNotificationsCount, 30000);
+        setInterval(updatePendingCount, 30000);
+    </script>
+
+    <script>
+    // ========== WEBSOCKET CONNECTION ==========
+    class RealTimeSystem {
+        constructor() {
+            this.connections = {};
+            this.reconnectAttempts = 0;
+            this.maxReconnectAttempts = 5;
+            this.reconnectDelay = 1000;
+            this.init();
+        }
+
+        init() {
+            this.connectDashboard();
+            this.connectMarcacoes();
+            this.connectNotificacoes();
+            this.setupEventListeners();
+        }
+
+        connectDashboard() {
+            const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsUrl = `${protocol}//${window.location.host}/ws/dashboard/`;
+            
+            this.connections.dashboard = new WebSocket(wsUrl);
+            
+            this.connections.dashboard.onopen = () => {
+                console.log('Dashboard WebSocket conectado');
+                this.reconnectAttempts = 0;
+                
+                // Solicita dados iniciais
+                this.connections.dashboard.send(JSON.stringify({
+                    action: 'refresh'
+                }));
+            };
+            
+            this.connections.dashboard.onmessage = (event) => {
+                const data = JSON.parse(event.data);
+                this.handleDashboardMessage(data);
+            };
+            
+            this.connections.dashboard.onclose = () => {
+                console.log('Dashboard WebSocket desconectado');
+                this.reconnectDashboard();
+            };
+            
+            this.connections.dashboard.onerror = (error) => {
+                console.error('Dashboard WebSocket error:', error);
+            };
+        }
+
+        connectMarcacoes() {
+            const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsUrl = `${protocol}//${window.location.host}/ws/marcacoes/`;
+            
+            this.connections.marcacoes = new WebSocket(wsUrl);
+            
+            this.connections.marcacoes.onopen = () => {
+                console.log('Marcações WebSocket conectado');
+            };
+            
+            this.connections.marcacoes.onmessage = (event) => {
+                const data = JSON.parse(event.data);
+                this.handleMarcacoesMessage(data);
+            };
+            
+            this.connections.marcacoes.onclose = () => {
+                console.log('Marcações WebSocket desconectado');
+            };
+        }
+
+        connectNotificacoes() {
+            const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsUrl = `${protocol}//${window.location.host}/ws/notificacoes/`;
+            
+            this.connections.notificacoes = new WebSocket(wsUrl);
+            
+            this.connections.notificacoes.onopen = () => {
+                console.log('Notificações WebSocket conectado');
+                
+                // Solicita notificações
+                this.connections.notificacoes.send(JSON.stringify({
+                    action: 'refresh'
+                }));
+            };
+            
+            this.connections.notificacoes.onmessage = (event) => {
+                const data = JSON.parse(event.data);
+                this.handleNotificacoesMessage(data);
+            };
+            
+            this.connections.notificacoes.onclose = () => {
+                console.log('Notificações WebSocket desconectado');
+            };
+        }
+
+        reconnectDashboard() {
+            if (this.reconnectAttempts < this.maxReconnectAttempts) {
+                this.reconnectAttempts++;
+                console.log(`Tentando reconectar... (${this.reconnectAttempts}/${this.maxReconnectAttempts})`);
+                
+                setTimeout(() => {
+                    this.connectDashboard();
+                }, this.reconnectDelay * this.reconnectAttempts);
+            } else {
+                console.error('Não foi possível reconectar ao servidor');
+                this.showReconnectError();
+            }
+        }
+
+        handleDashboardMessage(data) {
+            switch(data.type) {
+                case 'dashboard_data':
+                    this.updateDashboard(data.data);
+                    break;
+                    
+                case 'marcacao_update':
+                    this.handleMarcacaoUpdate(data.data);
+                    break;
+                    
+                case 'cliente_update':
+                    this.handleClienteUpdate(data.data);
+                    break;
+                    
+                case 'notificacao_new':
+                    this.handleNewNotificacao(data.data);
+                    break;
+                    
+                case 'heartbeat':
+                    // Atualiza timestamp de atividade
+                    break;
+            }
+        }
+
+        handleMarcacoesMessage(data) {
+            switch(data.type) {
+                case 'pendentes_data':
+                    this.updatePendentes(data.data);
+                    break;
+                    
+                case 'marcacao_update':
+                    this.handleMarcacaoUpdate(data.data);
+                    break;
+            }
+        }
+
+        handleNotificacoesMessage(data) {
+            switch(data.type) {
+                case 'notificacoes_data':
+                    this.updateNotificacoes(data.data);
+                    break;
+                    
+                case 'notificacao_new':
+                    this.handleNewNotificacao(data.data);
+                    break;
+                    
+                case 'notificacao_update':
+                    // Atualiza notificação específica
+                    break;
+            }
+        }
+
+        updateDashboard(data) {
+            // Atualiza os cards do dashboard
+            document.getElementById('todayMarcacoes').textContent = data.marcacoes_hoje_count;
+            document.getElementById('totalClients').textContent = data.total_clientes;
+            document.getElementById('monthlyRevenue').textContent = data.faturamento_mensal.toLocaleString('pt-AO') + ' Kz';
+            document.getElementById('pendingConfirmations').textContent = data.confirmacoes_pendentes;
+            
+            // Atualiza a tabela de marcações de hoje
+            this.updateMarcacoesTable(data.marcacoes_hoje);
+            
+            // Atualiza contador de notificações
+            document.getElementById('notificationCount').textContent = data.notificacoes_count;
+            
+            // Mostra timestamp
+            this.showUpdateTime(data.timestamp);
+        }
+
+        updateMarcacoesTable(marcacoes) {
+            const tbody = document.getElementById('marcacoesTable');
+            if (!tbody) return;
+            
+            if (marcacoes.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="empty-state">
+                            <i class="material-icons">event_note</i>
+                            <h3>Nenhuma marcação para hoje</h3>
+                            <p>Comece criando uma nova marcação</p>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            let html = '';
+            marcacoes.forEach(marcacao => {
+                const badgeClass = `badge-${marcacao.status}`;
+                const statusText = {
+                    'pendente': 'Pendente',
+                    'confirmado': 'Confirmado',
+                    'concluido': 'Concluído',
+                    'cancelado': 'Cancelado'
+                }[marcacao.status] || marcacao.status;
+                
+                html += `
+                    <tr>
+                        <td style="font-weight: 600; color: var(--azul);">${marcacao.hora}</td>
+                        <td>
+                            <div style="font-weight: 600;">${marcacao.cliente_nome}</div>
+                            <div style="color: var(--cinza); font-size: 0.8rem;">${marcacao.cliente_telefone}</div>
+                        </td>
+                        <td>${marcacao.servico}</td>
+                        <td style="font-weight: 600; color: var(--azul);">${marcacao.valor.toLocaleString('pt-AO')} Kz</td>
+                        <td><span class="badge ${badgeClass}">${statusText}</span></td>
+                        <td>
+                            <div class="actions">
+                                <button class="action-btn" onclick="viewMarcacaoDetails(${marcacao.id})" title="Ver detalhes">
+                                    <i class="material-icons">visibility</i>
+                                </button>
+                                ${marcacao.status === 'pendente' ? `
+                                <button class="action-btn" onclick="confirmMarcacaoFromTable(${marcacao.id})" title="Confirmar" style="color: #4caf50;">
+                                    <i class="material-icons">check</i>
+                                </button>
+                                <button class="action-btn" onclick="cancelMarcacaoFromTable(${marcacao.id})" title="Cancelar" style="color: #f44336;">
+                                    <i class="material-icons">cancel</i>
+                                </button>
+                                ` : ''}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            tbody.innerHTML = html;
+        }
+
+        updatePendentes(pendentes) {
+            const container = document.getElementById('pendentesList');
+            if (!container) return;
+            
+            if (pendentes.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="material-icons">check_circle</i>
+                        <h3>Todas as marcações confirmadas!</h3>
+                        <p>Não há marcações pendentes</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            pendentes.forEach(pendente => {
+                html += `
+                    <div class="client-item">
+                        <div class="client-info">
+                            <h4>${pendente.cliente_nome}</h4>
+                            <p>${pendente.data} às ${pendente.hora}</p>
+                            <div style="display: flex; gap: 1rem; margin-top: 0.5rem;">
+                                <small style="color: var(--azul);">
+                                    <i class="material-icons" style="font-size: 0.8rem;">location_on</i>
+                                    ${pendente.origem} → ${pendente.destino}
+                                </small>
+                                <small style="color: var(--azul); font-weight: 600;">
+                                    ${pendente.valor.toLocaleString('pt-AO')} Kz
+                                </small>
+                            </div>
+                            ${pendente.observacoes ? `<p style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--cinza);">${pendente.observacoes}</p>` : ''}
+                        </div>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button class="btn btn-primary" onclick="confirmMarcacaoFromModal(${pendente.id})" style="padding: 0.5rem 1rem;">
+                                <i class="material-icons">check</i> Confirmar
+                            </button>
+                            <button class="btn" onclick="cancelMarcacaoFromModal(${pendente.id})" style="background: #ffebee; color: #f44336; border-color: #f44336; padding: 0.5rem 1rem;">
+                                <i class="material-icons">cancel</i> Cancelar
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        updateNotificacoes(notificacoes) {
+            const container = document.getElementById('notificationsList');
+            if (!container) return;
+            
+            if (notificacoes.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="material-icons">notifications_none</i>
+                        <h3>Nenhuma notificação</h3>
+                        <p>Você está em dia com tudo!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            notificacoes.forEach(notificacao => {
+                html += `
+                    <div class="client-item" style="border-left: 4px solid ${notificacao.cor}; opacity: ${notificacao.lida ? '0.8' : '1'}; background-color: ${notificacao.lida ? 'var(--cinza-claro)' : 'var(--branco)'};">
+                        <div class="client-info">
+                            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                                <i class="material-icons" style="color: ${notificacao.cor};">${notificacao.icone}</i>
+                                <h4 style="color: ${notificacao.cor};">${notificacao.titulo}</h4>
+                            </div>
+                            <p>${notificacao.mensagem}</p>
+                            <small style="color: var(--cinza); display: block; margin-top: 0.5rem;">
+                                <i class="material-icons" style="font-size: 0.8rem;">schedule</i>
+                                ${notificacao.data_criacao}
+                            </small>
+                        </div>
+                        ${!notificacao.lida ? `
+                        <button class="action-btn" onclick="marcarNotificacaoLida(${notificacao.id}, this)" title="Marcar como lida">
+                            <i class="material-icons">check_circle</i>
+                        </button>
+                        ` : ''}
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+            
+            // Atualiza contador
+            const unreadCount = notificacoes.filter(n => !n.lida).length;
+            document.getElementById('notificationCount').textContent = unreadCount;
+        }
+
+        handleMarcacaoUpdate(data) {
+            // Mostra toast notification
+            let message = '';
+            switch(data.action) {
+                case 'created':
+                    message = `Nova marcação ${data.codigo} criada`;
+                    break;
+                case 'status_changed':
+                    message = `Marcação ${data.codigo} alterada para ${data.status}`;
+                    break;
+            }
+            
+            if (message) {
+                this.showToast(message, 'info');
+            }
+            
+            // Atualiza dashboard
+            if (this.connections.dashboard && this.connections.dashboard.readyState === WebSocket.OPEN) {
+                this.connections.dashboard.send(JSON.stringify({
+                    action: 'refresh'
+                }));
+            }
+            
+            // Atualiza marcações pendentes
+            if (this.connections.marcacoes && this.connections.marcacoes.readyState === WebSocket.OPEN) {
+                this.connections.marcacoes.send(JSON.stringify({
+                    action: 'refresh'
+                }));
+            }
+        }
+
+        handleClienteUpdate(data) {
+            this.showToast(`Cliente ${data.nome} atualizado`, 'info');
+            
+            // Atualiza dashboard
+            if (this.connections.dashboard && this.connections.dashboard.readyState === WebSocket.OPEN) {
+                this.connections.dashboard.send(JSON.stringify({
+                    action: 'refresh'
+                }));
+            }
+        }
+
+        handleNewNotificacao(data) {
+            // Adiciona notificação em tempo real
+            const container = document.getElementById('notificationsList');
+            if (container && !container.querySelector('.empty-state')) {
+                const notificationElement = document.createElement('div');
+                notificationElement.className = 'client-item';
+                notificationElement.style.borderLeft = `4px solid ${data.cor || '#1C2E4A'}`;
+                notificationElement.innerHTML = `
+                    <div class="client-info">
+                        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                            <i class="material-icons" style="color: ${data.cor || '#1C2E4A'};">${data.icone || 'info'}</i>
+                            <h4 style="color: ${data.cor || '#1C2E4A'};">${data.titulo}</h4>
+                        </div>
+                        <p>${data.mensagem}</p>
+                        <small style="color: var(--cinza); display: block; margin-top: 0.5rem;">
+                            <i class="material-icons" style="font-size: 0.8rem;">schedule</i>
+                            Agora
+                        </small>
+                    </div>
+                    <button class="action-btn" onclick="marcarNotificacaoLida(${data.id}, this)" title="Marcar como lida">
+                        <i class="material-icons">check_circle</i>
+                    </button>
+                `;
+                
+                container.insertBefore(notificationElement, container.firstChild);
+            }
+            
+            // Atualiza contador
+            const countElement = document.getElementById('notificationCount');
+            let currentCount = parseInt(countElement.textContent) || 0;
+            countElement.textContent = currentCount + 1;
+            
+            // Mostra toast
+            this.showToast(data.titulo, 'info');
+        }
+
+        showUpdateTime(timestamp) {
+            // Pode adicionar um indicador de "última atualização" se desejar
+            const time = new Date(timestamp).toLocaleTimeString('pt-AO');
+            console.log(`Dashboard atualizado: ${time}`);
+        }
+
+        showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const messageEl = document.getElementById('toastMessage');
+            
+            toast.style.background = type === 'error' ? 
+                'linear-gradient(135deg, #f44336, #d32f2f)' : 
+                'var(--azul)';
+            messageEl.textContent = message;
+            toast.style.display = 'flex';
+            
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        showReconnectError() {
+            this.showToast('Conexão perdida. Recarregue a página.', 'error');
+        }
+
+        setupEventListeners() {
+            // Atualiza a cada minuto
+            setInterval(() => {
+                if (this.connections.dashboard && this.connections.dashboard.readyState === WebSocket.OPEN) {
+                    this.connections.dashboard.send(JSON.stringify({
+                        action: 'refresh'
+                    }));
+                }
+            }, 60000);
+            
+            // Detecta quando a página fica visível
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) {
+                    // Atualiza quando o usuário volta para a página
+                    if (this.connections.dashboard && this.connections.dashboard.readyState === WebSocket.OPEN) {
+                        this.connections.dashboard.send(JSON.stringify({
+                            action: 'refresh'
+                        }));
+                    }
+                }
+            });
+            
+            // Reconecta quando a conexão é retomada
+            window.addEventListener('online', () => {
+                if (!this.connections.dashboard || this.connections.dashboard.readyState === WebSocket.CLOSED) {
+                    this.connectDashboard();
+                }
+            });
+        }
+    }
+
+    // Inicializa o sistema em tempo real quando a página carrega
+    document.addEventListener('DOMContentLoaded', function() {
+        // Inicializa o sistema em tempo real
+        window.realTimeSystem = new RealTimeSystem();
+        
+        // Funções auxiliares atualizadas para usar WebSockets
+        async function confirmMarcacaoFromTable(marcacaoId) {
+            if (confirm('Confirmar esta marcação?')) {
+                try {
+                    const response = await fetch(`/api/marcacoes/${marcacaoId}/status/`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                            'X-CSRFToken': getCookie('csrftoken')
+                        },
+                        body: 'status=confirmado'
+                    });
+                    
+                    const data = await response.json();
+                    if (data.success) {
+                        // A atualização será feita via WebSocket
+                        console.log('Marcação confirmada, aguardando atualização via WebSocket...');
+                    }
+                } catch (error) {
+                    console.error('Error confirming marcacao:', error);
+                    window.realTimeSystem.showToast('Erro ao confirmar marcação!', 'error');
+                }
+            }
+        }
+        
+        // Substitua as funções existentes
+        window.confirmMarcacaoFromTable = confirmMarcacaoFromTable;
+        window.confirmMarcacaoFromModal = confirmMarcacaoFromTable;
+        
+        async function cancelMarcacaoFromTable(marcacaoId) {
+            if (confirm('Cancelar esta marcação?')) {
+                try {
+                    const response = await fetch(`/api/marcacoes/${marcacaoId}/status/`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                            'X-CSRFToken': getCookie('csrftoken')
+                        },
+                        body: 'status=cancelado'
+                    });
+                    
+                    const data = await response.json();
+                    if (data.success) {
+                        console.log('Marcação cancelada, aguardando atualização via WebSocket...');
+                    }
+                } catch (error) {
+                    console.error('Error canceling marcacao:', error);
+                    window.realTimeSystem.showToast('Erro ao cancelar marcação!', 'error');
+                }
+            }
+        }
+        
+        window.cancelMarcacaoFromTable = cancelMarcacaoFromTable;
+        window.cancelMarcacaoFromModal = cancelMarcacaoFromTable;
+        
+        // Função para marcar notificação como lida via WebSocket
+        async function marcarNotificacaoLida(notificacaoId, element) {
+            if (window.realTimeSystem.connections.notificacoes && 
+                window.realTimeSystem.connections.notificacoes.readyState === WebSocket.OPEN) {
+                
+                window.realTimeSystem.connections.notificacoes.send(JSON.stringify({
+                    action: 'mark_read',
+                    id: notificacaoId
+                }));
+                
+                // Atualiza visualmente
+                const item = element.closest('.client-item');
+                if (item) {
+                    item.style.opacity = '0.8';
+                    item.style.backgroundColor = 'var(--cinza-claro)';
+                    element.remove();
+                    
+                    // Atualiza contador
+                    const countElement = document.getElementById('notificationCount');
+                    let currentCount = parseInt(countElement.textContent) || 0;
+                    countElement.textContent = Math.max(0, currentCount - 1);
+                }
+            }
+        }
+        
+        window.marcarNotificacaoLida = marcarNotificacaoLida;
+    });
+</script>
+</body>
+</html>

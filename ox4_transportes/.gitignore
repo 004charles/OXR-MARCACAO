@@ -1,0 +1,56 @@
+# Django
+*.pyc
+*__pycache__/
+db.sqlite3
+.DS_Store
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Django migrations (exceto __init__.py)
+*/migrations/*.py
+!*/migrations/__init__.py
+
+# Logs
+*.log
+logs/
+
+# Media files
+media/
+staticfiles/
+
+# Environment variables
+.env
+
+# Security
+secrets.py

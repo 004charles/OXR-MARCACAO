@@ -1,0 +1,43 @@
+<!-- sistema/templates/sistema/emails/novo_cliente.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: #1a237e; color: white; padding: 20px; text-align: center; }
+        .content { background: #f5f5f5; padding: 20px; border-radius: 0 0 5px 5px; }
+        .info-box { background: white; padding: 15px; border-radius: 5px; margin: 15px 0; }
+        .footer { text-align: center; margin-top: 20px; color: #666; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>🎉 Novo Cliente Cadastrado</h2>
+        </div>
+        
+        <div class="content">
+            <p>Olá Administrador,</p>
+            <p>Um novo cliente foi cadastrado no sistema OX4 Transportes:</p>
+            
+            <div class="info-box">
+                <h3>{{ cliente.nome }}</h3>
+                <p><strong>Telefone:</strong> {{ cliente.telefone }}</p>
+                {% if cliente.email %}<p><strong>Email:</strong> {{ cliente.email }}</p>{% endif %}
+                {% if cliente.bi_passaporte %}<p><strong>BI/Passaporte:</strong> {{ cliente.bi_passaporte }}</p>{% endif %}
+                <p><strong>Tipo:</strong> {{ cliente.get_tipo_display }}</p>
+                <p><strong>Data de Cadastro:</strong> {{ cliente.data_cadastro|date:"d/m/Y H:i" }}</p>
+            </div>
+            
+            <p>Clique no link abaixo para ver mais detalhes:</p>
+            <p><a href="{{ site_url }}/clientes/{{ cliente.id }}/">Ver Cliente</a></p>
+        </div>
+        
+        <div class="footer">
+            <p>Sistema OX4 Transportes</p>
+            <p>Este é um email automático, por favor não responda.</p>
+        </div>
+    </div>
+</body>
+</html>

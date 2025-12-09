@@ -1,0 +1,574 @@
+INFO 2025-12-09 14:45:15,832 autoreload Watching for file changes with StatReloader
+INFO 2025-12-09 14:46:59,730 autoreload C:\Users\Administrator\Documents\Marcacao\sistema\models.py changed, reloading.
+INFO 2025-12-09 14:47:00,619 autoreload Watching for file changes with StatReloader
+INFO 2025-12-09 14:47:05,733 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 14:47:05,733 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 14:47:35,604 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 14:47:35,607 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 14:48:01,586 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 14:48:01,600 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 14:48:31,576 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 14:48:31,578 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 14:49:35,092 autoreload Watching for file changes with StatReloader
+INFO 2025-12-09 14:49:38,840 basehttp "GET /logout/ HTTP/1.1" 302 0
+INFO 2025-12-09 14:49:38,880 basehttp "GET /login/ HTTP/1.1" 200 20338
+INFO 2025-12-09 14:49:53,457 basehttp "POST /login/ HTTP/1.1" 302 0
+INFO 2025-12-09 14:49:53,551 basehttp "GET / HTTP/1.1" 200 123724
+INFO 2025-12-09 14:49:53,825 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+WARNING 2025-12-09 14:49:53,861 log Not Found: /ws/dashboard/
+WARNING 2025-12-09 14:49:53,865 basehttp "GET /ws/dashboard/ HTTP/1.1" 404 9244
+INFO 2025-12-09 14:49:53,884 basehttp - Broken pipe from ('127.0.0.1', 50135)
+WARNING 2025-12-09 14:49:53,951 log Not Found: /ws/marcacoes/
+WARNING 2025-12-09 14:49:53,964 basehttp "GET /ws/marcacoes/ HTTP/1.1" 404 9244
+INFO 2025-12-09 14:49:53,980 basehttp - Broken pipe from ('127.0.0.1', 58940)
+WARNING 2025-12-09 14:49:54,006 log Not Found: /ws/notificacoes/
+WARNING 2025-12-09 14:49:54,010 basehttp "GET /ws/notificacoes/ HTTP/1.1" 404 9253
+INFO 2025-12-09 14:49:54,021 basehttp - Broken pipe from ('127.0.0.1', 62528)
+WARNING 2025-12-09 14:49:54,935 log Not Found: /ws/dashboard/
+WARNING 2025-12-09 14:49:54,937 basehttp "GET /ws/dashboard/ HTTP/1.1" 404 9244
+INFO 2025-12-09 14:49:54,946 basehttp - Broken pipe from ('127.0.0.1', 64449)
+WARNING 2025-12-09 14:49:56,962 log Not Found: /ws/dashboard/
+WARNING 2025-12-09 14:49:56,963 basehttp "GET /ws/dashboard/ HTTP/1.1" 404 9244
+INFO 2025-12-09 14:49:56,973 basehttp - Broken pipe from ('127.0.0.1', 57008)
+WARNING 2025-12-09 14:50:00,034 log Not Found: /ws/dashboard/
+WARNING 2025-12-09 14:50:00,039 basehttp "GET /ws/dashboard/ HTTP/1.1" 404 9244
+INFO 2025-12-09 14:50:00,048 basehttp - Broken pipe from ('127.0.0.1', 50362)
+WARNING 2025-12-09 14:50:04,078 log Not Found: /ws/dashboard/
+WARNING 2025-12-09 14:50:04,079 basehttp "GET /ws/dashboard/ HTTP/1.1" 404 9244
+INFO 2025-12-09 14:50:04,088 basehttp - Broken pipe from ('127.0.0.1', 60672)
+WARNING 2025-12-09 14:50:09,141 log Not Found: /ws/dashboard/
+WARNING 2025-12-09 14:50:09,142 basehttp "GET /ws/dashboard/ HTTP/1.1" 404 9244
+INFO 2025-12-09 14:50:15,576 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 14:50:15,579 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 14:50:20,013 models Novo cliente cadastrado: Carlos Muquissi - ID: 8
+WARNING 2025-12-09 14:50:20,014 models ADMIN_EMAIL não configurado no settings.py
+INFO 2025-12-09 14:50:23,712 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 14:50:23,713 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 14:50:26,062 models Email de boas-vindas enviado para muquissicarlos@gmail.com
+INFO 2025-12-09 14:50:26,086 basehttp "POST /api/clientes/novo/ HTTP/1.1" 200 137
+INFO 2025-12-09 14:50:33,424 basehttp "GET / HTTP/1.1" 200 124939
+INFO 2025-12-09 14:50:33,711 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+WARNING 2025-12-09 14:50:33,743 log Not Found: /ws/dashboard/
+WARNING 2025-12-09 14:50:33,753 basehttp "GET /ws/dashboard/ HTTP/1.1" 404 9244
+WARNING 2025-12-09 14:50:33,811 log Not Found: /ws/notificacoes/
+WARNING 2025-12-09 14:50:33,818 basehttp "GET /ws/notificacoes/ HTTP/1.1" 404 9253
+INFO 2025-12-09 14:50:33,833 basehttp - Broken pipe from ('127.0.0.1', 55686)
+WARNING 2025-12-09 14:50:33,870 log Not Found: /ws/marcacoes/
+WARNING 2025-12-09 14:50:33,871 basehttp "GET /ws/marcacoes/ HTTP/1.1" 404 9244
+INFO 2025-12-09 14:50:33,885 basehttp - Broken pipe from ('127.0.0.1', 61434)
+WARNING 2025-12-09 14:50:34,869 log Not Found: /ws/dashboard/
+WARNING 2025-12-09 14:50:34,871 basehttp "GET /ws/dashboard/ HTTP/1.1" 404 9244
+INFO 2025-12-09 14:50:34,880 basehttp - Broken pipe from ('127.0.0.1', 57793)
+WARNING 2025-12-09 14:50:37,135 log Not Found: /ws/dashboard/
+WARNING 2025-12-09 14:50:37,138 basehttp "GET /ws/dashboard/ HTTP/1.1" 404 9244
+INFO 2025-12-09 14:50:37,148 basehttp - Broken pipe from ('127.0.0.1', 54441)
+WARNING 2025-12-09 14:50:40,758 log Not Found: /ws/dashboard/
+WARNING 2025-12-09 14:50:40,759 basehttp "GET /ws/dashboard/ HTTP/1.1" 404 9244
+INFO 2025-12-09 14:50:40,769 basehttp - Broken pipe from ('127.0.0.1', 57949)
+WARNING 2025-12-09 14:50:45,528 log Not Found: /ws/dashboard/
+WARNING 2025-12-09 14:50:45,529 basehttp "GET /ws/dashboard/ HTTP/1.1" 404 9244
+INFO 2025-12-09 14:50:45,538 basehttp - Broken pipe from ('127.0.0.1', 62849)
+WARNING 2025-12-09 14:50:52,810 log Not Found: /ws/dashboard/
+WARNING 2025-12-09 14:50:52,812 basehttp "GET /ws/dashboard/ HTTP/1.1" 404 9244
+INFO 2025-12-09 14:50:52,820 basehttp - Broken pipe from ('127.0.0.1', 58970)
+INFO 2025-12-09 14:51:03,689 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 14:51:03,690 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 14:51:15,545 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 14:51:15,562 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 14:51:33,670 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 14:51:33,671 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 14:52:03,676 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 14:52:03,679 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 14:52:15,548 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 14:52:15,567 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 14:52:33,676 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 14:52:33,677 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 14:53:03,706 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 14:53:03,706 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 14:53:10,421 basehttp "GET /admin/sistema/marcacao/ HTTP/1.1" 200 20135
+INFO 2025-12-09 14:53:10,607 basehttp "GET /admin/jsi18n/ HTTP/1.1" 200 7210
+INFO 2025-12-09 14:53:15,642 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 14:53:15,658 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 14:53:22,526 basehttp "GET /admin/sistema/marcacao/add/ HTTP/1.1" 200 24477
+INFO 2025-12-09 14:53:22,667 basehttp "GET /admin/jsi18n/ HTTP/1.1" 200 7210
+INFO 2025-12-09 14:53:28,587 basehttp "GET /admin/sistema/marcacao/ HTTP/1.1" 200 20001
+INFO 2025-12-09 14:53:34,459 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 14:53:34,459 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 14:53:43,803 basehttp "GET /admin/sistema/marcacao/add/ HTTP/1.1" 200 24477
+INFO 2025-12-09 14:53:43,932 basehttp "GET /admin/jsi18n/ HTTP/1.1" 200 7210
+INFO 2025-12-09 14:54:04,455 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 14:54:04,457 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 14:54:15,566 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 14:54:15,579 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+ERROR 2025-12-09 14:54:22,417 log Internal Server Error: /admin/sistema/marcacao/add/
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\contrib\admin\options.py", line 719, in wrapper
+    return self.admin_site.admin_view(view)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\utils\decorators.py", line 192, in _view_wrapper
+    result = _process_exception(request, e)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\utils\decorators.py", line 190, in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\views\decorators\cache.py", line 80, in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\contrib\admin\sites.py", line 246, in inner
+    return view(request, *args, **kwargs)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\contrib\admin\options.py", line 1984, in add_view
+    return self.changeform_view(request, None, form_url, extra_context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\utils\decorators.py", line 48, in _wrapper
+    return bound_method(*args, **kwargs)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\utils\decorators.py", line 192, in _view_wrapper
+    result = _process_exception(request, e)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\utils\decorators.py", line 190, in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\contrib\admin\options.py", line 1843, in changeform_view
+    return self._changeform_view(request, object_id, form_url, extra_context)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\contrib\admin\options.py", line 1894, in _changeform_view
+    self.save_model(request, new_object, form, not add)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\contrib\admin\options.py", line 1314, in save_model
+    obj.save()
+    ~~~~~~~~^^
+  File "C:\Users\Administrator\Documents\Marcacao\sistema\models.py", line 220, in save
+    super().save(*args, **kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\db\models\base.py", line 902, in save
+    self.save_base(
+    ~~~~~~~~~~~~~~^
+        using=using,
+        ^^^^^^^^^^^^
+    ...<2 lines>...
+        update_fields=update_fields,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\db\models\base.py", line 1023, in save_base
+    post_save.send(
+    ~~~~~~~~~~~~~~^
+        sender=origin,
+        ^^^^^^^^^^^^^^
+    ...<4 lines>...
+        using=using,
+        ^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\dispatch\dispatcher.py", line 189, in send
+    response = receiver(signal=self, sender=sender, **named)
+  File "C:\Users\Administrator\Documents\Marcacao\sistema\signals.py", line 14, in marcacao_saved
+    f"dashboard_{instance.user.id if instance.user else 'all'}",
+                                     ^^^^^^^^^^^^^
+AttributeError: 'Marcacao' object has no attribute 'user'
+ERROR 2025-12-09 14:54:22,429 basehttp "POST /admin/sistema/marcacao/add/ HTTP/1.1" 500 154599
+INFO 2025-12-09 14:54:26,959 basehttp "GET /admin/sistema/marcacao/add/ HTTP/1.1" 200 24477
+ERROR 2025-12-09 14:54:30,961 log Internal Server Error: /admin/sistema/marcacao/add/
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\contrib\admin\options.py", line 719, in wrapper
+    return self.admin_site.admin_view(view)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\utils\decorators.py", line 192, in _view_wrapper
+    result = _process_exception(request, e)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\utils\decorators.py", line 190, in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\views\decorators\cache.py", line 80, in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\contrib\admin\sites.py", line 246, in inner
+    return view(request, *args, **kwargs)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\contrib\admin\options.py", line 1984, in add_view
+    return self.changeform_view(request, None, form_url, extra_context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\utils\decorators.py", line 48, in _wrapper
+    return bound_method(*args, **kwargs)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\utils\decorators.py", line 192, in _view_wrapper
+    result = _process_exception(request, e)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\utils\decorators.py", line 190, in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\contrib\admin\options.py", line 1843, in changeform_view
+    return self._changeform_view(request, object_id, form_url, extra_context)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\contrib\admin\options.py", line 1894, in _changeform_view
+    self.save_model(request, new_object, form, not add)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\contrib\admin\options.py", line 1314, in save_model
+    obj.save()
+    ~~~~~~~~^^
+  File "C:\Users\Administrator\Documents\Marcacao\sistema\models.py", line 220, in save
+    super().save(*args, **kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\db\models\base.py", line 902, in save
+    self.save_base(
+    ~~~~~~~~~~~~~~^
+        using=using,
+        ^^^^^^^^^^^^
+    ...<2 lines>...
+        update_fields=update_fields,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\db\models\base.py", line 1023, in save_base
+    post_save.send(
+    ~~~~~~~~~~~~~~^
+        sender=origin,
+        ^^^^^^^^^^^^^^
+    ...<4 lines>...
+        using=using,
+        ^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python313\Lib\site-packages\django\dispatch\dispatcher.py", line 189, in send
+    response = receiver(signal=self, sender=sender, **named)
+  File "C:\Users\Administrator\Documents\Marcacao\sistema\signals.py", line 14, in marcacao_saved
+    f"dashboard_{instance.user.id if instance.user else 'all'}",
+                                     ^^^^^^^^^^^^^
+AttributeError: 'Marcacao' object has no attribute 'user'
+ERROR 2025-12-09 14:54:30,967 basehttp "POST /admin/sistema/marcacao/add/ HTTP/1.1" 500 154599
+INFO 2025-12-09 14:55:08,571 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 14:55:08,571 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 14:55:15,871 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 14:55:15,874 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 14:55:53,712 autoreload C:\Users\Administrator\Documents\Marcacao\sistema\signals.py changed, reloading.
+INFO 2025-12-09 14:55:54,462 autoreload Watching for file changes with StatReloader
+INFO 2025-12-09 14:56:01,283 signals Nova marcação criada via admin: MAR25-0006
+INFO 2025-12-09 14:56:01,292 signals Notificação criada para usuário Sheila
+INFO 2025-12-09 14:56:01,295 models Nova marcação criada: MAR25-0006 para Carlos Muquissi
+INFO 2025-12-09 14:56:05,753 models Notificação de nova marcação enviada para cliente: muquissizangui@gmail.com
+INFO 2025-12-09 14:56:05,786 basehttp "POST /admin/sistema/marcacao/add/ HTTP/1.1" 302 0
+INFO 2025-12-09 14:56:05,887 basehttp "GET /admin/sistema/marcacao/ HTTP/1.1" 200 20996
+INFO 2025-12-09 14:56:06,003 basehttp "GET /admin/jsi18n/ HTTP/1.1" 200 7210
+INFO 2025-12-09 14:56:08,457 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 14:56:08,458 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 14:56:15,579 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 14:56:15,592 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 14:57:08,466 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 14:57:08,470 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 14:57:15,809 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 14:57:15,813 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 14:57:30,789 autoreload C:\Users\Administrator\Documents\Marcacao\sistema\models.py changed, reloading.
+INFO 2025-12-09 14:57:31,607 autoreload Watching for file changes with StatReloader
+INFO 2025-12-09 14:57:38,248 autoreload C:\Users\Administrator\Documents\Marcacao\sistema\models.py changed, reloading.
+INFO 2025-12-09 14:57:38,998 autoreload Watching for file changes with StatReloader
+INFO 2025-12-09 14:57:45,735 autoreload C:\Users\Administrator\Documents\Marcacao\sistema\models.py changed, reloading.
+INFO 2025-12-09 14:57:46,537 autoreload Watching for file changes with StatReloader
+INFO 2025-12-09 14:57:52,199 autoreload C:\Users\Administrator\Documents\Marcacao\sistema\models.py changed, reloading.
+INFO 2025-12-09 14:57:52,924 autoreload Watching for file changes with StatReloader
+INFO 2025-12-09 14:57:57,514 autoreload C:\Users\Administrator\Documents\Marcacao\sistema\models.py changed, reloading.
+INFO 2025-12-09 14:57:58,458 autoreload Watching for file changes with StatReloader
+INFO 2025-12-09 14:58:08,482 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 14:58:08,483 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 14:58:15,586 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 14:58:15,605 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 14:59:08,469 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 14:59:08,469 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 14:59:15,607 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 14:59:15,615 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 14:59:33,665 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 14:59:33,666 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 14:59:35,874 basehttp "GET / HTTP/1.1" 200 124939
+INFO 2025-12-09 14:59:36,142 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+WARNING 2025-12-09 14:59:36,143 log Not Found: /ws/dashboard/
+WARNING 2025-12-09 14:59:36,145 basehttp "GET /ws/dashboard/ HTTP/1.1" 404 9244
+INFO 2025-12-09 14:59:36,161 basehttp - Broken pipe from ('127.0.0.1', 49379)
+WARNING 2025-12-09 14:59:36,194 log Not Found: /ws/marcacoes/
+WARNING 2025-12-09 14:59:36,200 basehttp "GET /ws/marcacoes/ HTTP/1.1" 404 9244
+INFO 2025-12-09 14:59:36,210 basehttp - Broken pipe from ('127.0.0.1', 61842)
+WARNING 2025-12-09 14:59:36,243 log Not Found: /ws/notificacoes/
+WARNING 2025-12-09 14:59:36,245 basehttp "GET /ws/notificacoes/ HTTP/1.1" 404 9253
+INFO 2025-12-09 14:59:36,260 basehttp - Broken pipe from ('127.0.0.1', 52525)
+WARNING 2025-12-09 14:59:37,187 log Not Found: /ws/dashboard/
+WARNING 2025-12-09 14:59:37,188 basehttp "GET /ws/dashboard/ HTTP/1.1" 404 9244
+INFO 2025-12-09 14:59:37,200 basehttp - Broken pipe from ('127.0.0.1', 52199)
+WARNING 2025-12-09 14:59:39,265 log Not Found: /ws/dashboard/
+WARNING 2025-12-09 14:59:39,266 basehttp "GET /ws/dashboard/ HTTP/1.1" 404 9244
+INFO 2025-12-09 14:59:39,280 basehttp - Broken pipe from ('127.0.0.1', 54470)
+WARNING 2025-12-09 14:59:42,312 log Not Found: /ws/dashboard/
+WARNING 2025-12-09 14:59:42,315 basehttp "GET /ws/dashboard/ HTTP/1.1" 404 9244
+INFO 2025-12-09 14:59:42,325 basehttp - Broken pipe from ('127.0.0.1', 55515)
+INFO 2025-12-09 14:59:42,986 basehttp "GET /api/notificacoes/ HTTP/1.1" 200 4075
+WARNING 2025-12-09 14:59:46,367 log Not Found: /ws/dashboard/
+WARNING 2025-12-09 14:59:46,368 basehttp "GET /ws/dashboard/ HTTP/1.1" 404 9244
+INFO 2025-12-09 14:59:46,379 basehttp - Broken pipe from ('127.0.0.1', 49282)
+WARNING 2025-12-09 14:59:51,420 log Not Found: /ws/dashboard/
+WARNING 2025-12-09 14:59:51,421 basehttp "GET /ws/dashboard/ HTTP/1.1" 404 9244
+INFO 2025-12-09 14:59:51,431 basehttp - Broken pipe from ('127.0.0.1', 57830)
+INFO 2025-12-09 15:00:06,447 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:00:06,451 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:00:15,615 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:00:15,621 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:00:36,450 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:00:36,452 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:01:06,459 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:01:06,461 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:01:15,626 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:01:15,627 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:01:36,467 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:01:36,467 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:02:05,999 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:02:06,002 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:02:15,814 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:02:15,830 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:02:36,445 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:02:36,445 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:03:06,619 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:03:06,625 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:03:15,601 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:03:15,605 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:03:35,990 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:03:35,993 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:04:05,994 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:04:05,997 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:04:15,644 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:04:15,663 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:04:35,999 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:04:36,000 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:05:06,003 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:05:06,005 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:05:15,550 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:05:15,565 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:05:35,995 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:05:35,996 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:06:05,992 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:06:05,993 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:06:15,788 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:06:15,789 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:06:30,570 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:06:33,839 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:06:35,994 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:06:35,997 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:07:06,004 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:07:06,006 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:07:16,176 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:07:16,178 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:07:36,009 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:07:36,010 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:07:48,886 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:08:06,008 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:08:06,008 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:08:16,615 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:08:16,616 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:08:36,456 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:08:36,460 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:09:06,459 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:09:06,459 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:09:19,243 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:09:19,243 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:09:44,514 autoreload C:\Users\Administrator\Documents\Marcacao\sistema\views.py changed, reloading.
+INFO 2025-12-09 15:09:45,628 autoreload Watching for file changes with StatReloader
+INFO 2025-12-09 15:10:08,497 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:10:08,497 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:10:15,716 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:10:15,790 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:11:08,478 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:11:08,478 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:11:15,700 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:11:15,706 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:12:08,470 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:12:08,482 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:12:15,690 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:12:15,713 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:13:03,380 autoreload C:\Users\Administrator\Documents\Marcacao\sistema\views.py changed, reloading.
+INFO 2025-12-09 15:13:05,219 autoreload Watching for file changes with StatReloader
+INFO 2025-12-09 15:13:08,497 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:13:08,499 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:13:16,697 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:13:16,700 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:13:33,917 basehttp "GET / HTTP/1.1" 200 141717
+INFO 2025-12-09 15:13:36,315 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+WARNING 2025-12-09 15:13:36,339 log Not Found: /ws/dashboard/
+WARNING 2025-12-09 15:13:36,380 basehttp "GET /ws/dashboard/ HTTP/1.1" 404 9244
+INFO 2025-12-09 15:13:36,398 basehttp - Broken pipe from ('127.0.0.1', 56887)
+WARNING 2025-12-09 15:13:36,442 log Not Found: /ws/marcacoes/
+WARNING 2025-12-09 15:13:36,444 basehttp "GET /ws/marcacoes/ HTTP/1.1" 404 9244
+INFO 2025-12-09 15:13:36,463 basehttp - Broken pipe from ('127.0.0.1', 53862)
+WARNING 2025-12-09 15:13:36,498 log Not Found: /ws/notificacoes/
+WARNING 2025-12-09 15:13:36,498 basehttp "GET /ws/notificacoes/ HTTP/1.1" 404 9253
+INFO 2025-12-09 15:13:36,514 basehttp - Broken pipe from ('127.0.0.1', 60979)
+WARNING 2025-12-09 15:13:37,306 log Not Found: /api/graficos/estatisticas/
+WARNING 2025-12-09 15:13:37,307 basehttp "GET /api/graficos/estatisticas/ HTTP/1.1" 404 9283
+WARNING 2025-12-09 15:13:37,423 log Not Found: /ws/dashboard/
+WARNING 2025-12-09 15:13:37,424 basehttp "GET /ws/dashboard/ HTTP/1.1" 404 9244
+INFO 2025-12-09 15:13:37,439 basehttp - Broken pipe from ('127.0.0.1', 49666)
+WARNING 2025-12-09 15:13:39,451 log Not Found: /ws/dashboard/
+WARNING 2025-12-09 15:13:39,452 basehttp "GET /ws/dashboard/ HTTP/1.1" 404 9244
+INFO 2025-12-09 15:13:39,465 basehttp - Broken pipe from ('127.0.0.1', 58010)
+WARNING 2025-12-09 15:13:42,490 log Not Found: /ws/dashboard/
+WARNING 2025-12-09 15:13:42,492 basehttp "GET /ws/dashboard/ HTTP/1.1" 404 9244
+INFO 2025-12-09 15:13:42,503 basehttp - Broken pipe from ('127.0.0.1', 49666)
+WARNING 2025-12-09 15:13:47,464 log Not Found: /ws/dashboard/
+WARNING 2025-12-09 15:13:47,465 basehttp "GET /ws/dashboard/ HTTP/1.1" 404 9244
+INFO 2025-12-09 15:13:47,478 basehttp - Broken pipe from ('127.0.0.1', 51907)
+WARNING 2025-12-09 15:13:53,464 log Not Found: /ws/dashboard/
+WARNING 2025-12-09 15:13:53,465 basehttp "GET /ws/dashboard/ HTTP/1.1" 404 9244
+INFO 2025-12-09 15:13:53,478 basehttp - Broken pipe from ('127.0.0.1', 64658)
+WARNING 2025-12-09 15:13:59,681 log Not Found: /api/graficos/estatisticas/
+WARNING 2025-12-09 15:13:59,687 basehttp "GET /api/graficos/estatisticas/ HTTP/1.1" 404 9283
+INFO 2025-12-09 15:14:00,731 basehttp "GET / HTTP/1.1" 200 124945
+WARNING 2025-12-09 15:14:01,042 log Not Found: /ws/dashboard/
+INFO 2025-12-09 15:14:01,044 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+WARNING 2025-12-09 15:14:01,057 basehttp "GET /ws/dashboard/ HTTP/1.1" 404 9244
+INFO 2025-12-09 15:14:01,083 basehttp - Broken pipe from ('127.0.0.1', 50473)
+WARNING 2025-12-09 15:14:01,122 log Not Found: /ws/marcacoes/
+WARNING 2025-12-09 15:14:01,124 basehttp "GET /ws/marcacoes/ HTTP/1.1" 404 9244
+INFO 2025-12-09 15:14:01,133 basehttp - Broken pipe from ('127.0.0.1', 54266)
+WARNING 2025-12-09 15:14:01,165 log Not Found: /ws/notificacoes/
+WARNING 2025-12-09 15:14:01,166 basehttp "GET /ws/notificacoes/ HTTP/1.1" 404 9253
+INFO 2025-12-09 15:14:01,180 basehttp - Broken pipe from ('127.0.0.1', 60264)
+WARNING 2025-12-09 15:14:02,261 log Not Found: /ws/dashboard/
+WARNING 2025-12-09 15:14:02,263 basehttp "GET /ws/dashboard/ HTTP/1.1" 404 9244
+INFO 2025-12-09 15:14:02,274 basehttp - Broken pipe from ('127.0.0.1', 51680)
+WARNING 2025-12-09 15:14:04,372 log Not Found: /ws/dashboard/
+WARNING 2025-12-09 15:14:04,374 basehttp "GET /ws/dashboard/ HTTP/1.1" 404 9244
+INFO 2025-12-09 15:14:04,384 basehttp - Broken pipe from ('127.0.0.1', 55478)
+WARNING 2025-12-09 15:14:07,568 log Not Found: /ws/dashboard/
+WARNING 2025-12-09 15:14:07,569 basehttp "GET /ws/dashboard/ HTTP/1.1" 404 9244
+INFO 2025-12-09 15:14:07,579 basehttp - Broken pipe from ('127.0.0.1', 64328)
+WARNING 2025-12-09 15:14:13,674 log Not Found: /ws/dashboard/
+WARNING 2025-12-09 15:14:13,692 basehttp "GET /ws/dashboard/ HTTP/1.1" 404 9244
+INFO 2025-12-09 15:14:13,727 basehttp - Broken pipe from ('127.0.0.1', 55290)
+INFO 2025-12-09 15:14:15,542 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:14:15,544 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+WARNING 2025-12-09 15:14:20,742 log Not Found: /ws/dashboard/
+WARNING 2025-12-09 15:14:20,743 basehttp "GET /ws/dashboard/ HTTP/1.1" 404 9244
+INFO 2025-12-09 15:14:20,755 basehttp - Broken pipe from ('127.0.0.1', 58138)
+INFO 2025-12-09 15:14:31,455 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:14:31,456 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:15:01,458 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:15:01,460 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:15:16,468 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:15:16,709 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:15:31,455 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:15:31,457 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:16:01,465 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:16:01,466 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:16:16,569 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:16:16,570 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:16:31,452 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:16:31,453 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:17:01,446 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:17:01,447 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:17:15,640 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:17:15,660 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:18:08,477 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:18:08,484 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:18:15,581 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:18:15,582 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:19:08,452 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:19:08,466 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:19:15,824 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:19:15,827 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:20:08,460 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:20:08,465 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:20:16,235 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:20:16,235 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:21:08,535 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:21:08,636 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:21:15,579 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:21:15,602 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:22:08,461 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:22:08,465 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:22:15,566 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:22:15,568 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:23:08,475 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:23:08,492 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:23:17,531 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:23:17,532 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:24:08,478 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:24:08,478 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:24:16,230 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:24:16,232 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:25:08,461 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:25:08,466 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:25:15,596 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:25:15,616 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:26:08,465 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:26:08,475 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:26:15,602 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:26:15,617 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:27:08,451 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:27:08,461 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:27:20,055 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:27:20,057 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:28:08,471 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:28:08,471 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:28:15,605 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:28:15,606 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:29:08,474 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:29:08,478 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:29:15,716 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:29:15,818 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:30:08,463 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:30:08,463 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:30:15,740 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:30:15,757 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:31:00,998 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:31:01,007 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:31:04,032 basehttp "GET /api/notificacoes/ HTTP/1.1" 200 4075
+INFO 2025-12-09 15:31:07,622 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:31:15,677 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:31:15,701 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:31:30,963 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:31:30,965 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:31:39,204 basehttp "GET /api/clientes/search/?q=n HTTP/1.1" 200 456
+INFO 2025-12-09 15:32:00,956 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:32:00,957 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:32:15,851 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:32:15,852 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:32:23,080 basehttp "GET / HTTP/1.1" 200 124945
+INFO 2025-12-09 15:32:23,347 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+WARNING 2025-12-09 15:32:23,399 log Not Found: /ws/dashboard/
+WARNING 2025-12-09 15:32:23,402 basehttp "GET /ws/dashboard/ HTTP/1.1" 404 9244
+INFO 2025-12-09 15:32:23,417 basehttp - Broken pipe from ('127.0.0.1', 64421)
+WARNING 2025-12-09 15:32:23,460 log Not Found: /ws/marcacoes/
+WARNING 2025-12-09 15:32:23,463 basehttp "GET /ws/marcacoes/ HTTP/1.1" 404 9244
+WARNING 2025-12-09 15:32:23,525 log Not Found: /ws/notificacoes/
+WARNING 2025-12-09 15:32:23,527 basehttp "GET /ws/notificacoes/ HTTP/1.1" 404 9253
+INFO 2025-12-09 15:32:23,551 basehttp - Broken pipe from ('127.0.0.1', 59010)
+WARNING 2025-12-09 15:32:24,437 log Not Found: /ws/dashboard/
+WARNING 2025-12-09 15:32:24,440 basehttp "GET /ws/dashboard/ HTTP/1.1" 404 9244
+INFO 2025-12-09 15:32:24,459 basehttp - Broken pipe from ('127.0.0.1', 53064)
+WARNING 2025-12-09 15:32:26,541 log Not Found: /ws/dashboard/
+WARNING 2025-12-09 15:32:26,544 basehttp "GET /ws/dashboard/ HTTP/1.1" 404 9244
+INFO 2025-12-09 15:32:26,560 basehttp - Broken pipe from ('127.0.0.1', 65306)
+WARNING 2025-12-09 15:32:29,604 log Not Found: /ws/dashboard/
+WARNING 2025-12-09 15:32:29,608 basehttp "GET /ws/dashboard/ HTTP/1.1" 404 9244
+INFO 2025-12-09 15:32:29,620 basehttp - Broken pipe from ('127.0.0.1', 51385)
+INFO 2025-12-09 15:32:30,293 basehttp "GET /api/servicos/json/ HTTP/1.1" 200 16
+WARNING 2025-12-09 15:32:33,655 log Not Found: /ws/dashboard/
+WARNING 2025-12-09 15:32:33,656 basehttp "GET /ws/dashboard/ HTTP/1.1" 404 9244
+INFO 2025-12-09 15:32:33,667 basehttp - Broken pipe from ('127.0.0.1', 63502)
+WARNING 2025-12-09 15:32:38,713 log Not Found: /ws/dashboard/
+WARNING 2025-12-09 15:32:38,716 basehttp "GET /ws/dashboard/ HTTP/1.1" 404 9244
+INFO 2025-12-09 15:32:38,724 basehttp - Broken pipe from ('127.0.0.1', 50534)
+INFO 2025-12-09 15:32:53,220 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:32:53,221 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:33:15,575 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:33:15,602 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:33:23,232 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:33:23,235 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:33:53,228 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:33:53,230 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:34:23,238 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:34:23,241 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:34:32,705 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:34:33,163 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:34:53,240 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:34:53,243 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:35:23,237 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:35:23,238 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:35:31,417 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:35:53,235 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:35:53,238 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:36:23,233 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:36:23,234 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:36:53,230 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:36:53,231 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29
+INFO 2025-12-09 15:37:23,458 basehttp "GET /api/notificacoes/contador/ HTTP/1.1" 200 12
+INFO 2025-12-09 15:37:23,460 basehttp "GET /api/marcacoes/pendentes/ HTTP/1.1" 200 29

@@ -1,0 +1,621 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - OX4 Transportes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* PALETA DE CORES OX4 - APENAS AZUL E BRANCO */
+        :root {
+            --azul: #1C2E4A;
+            --azul-claro: rgba(28, 46, 74, 0.1);
+            --azul-escuro: #162338;
+            --azul-medio: #2A3D5F;
+            --branco: #FFFFFF;
+            --cinza-claro: #F8F9FA;
+            --cinza: #6C757D;
+            --cinza-escuro: #343A40;
+            --sucesso: #28a745;
+            --erro: #dc3545;
+            --alerta: #ffc107;
+            --info: #17a2b8;
+        }
+        
+        body {
+            background: var(--branco);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+        }
+        
+        .login-container {
+            width: 100%;
+            max-width: 450px;
+            animation: slideUp 0.5s ease;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .logo-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo-img-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .logo-img {
+            max-width: 200px;
+            max-height: 200px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.1));
+        }
+        
+        .logo-text {
+            color: var(--azul);
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+        
+        .logo-subtext {
+            color: var(--azul);
+            font-size: 16px;
+            font-weight: 600;
+            opacity: 0.8;
+            letter-spacing: 1px;
+        }
+        
+        .login-card {
+            background: var(--azul);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(28, 46, 74, 0.15);
+            border: none;
+            position: relative;
+            overflow: hidden;
+            color: var(--branco);
+            border: 2px solid var(--azul-escuro);
+        }
+        
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--azul-escuro);
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.15);
+        }
+        
+        .login-header h3 {
+            color: var(--branco);
+            font-weight: 700;
+            margin: 0;
+            font-size: 24px;
+        }
+        
+        .login-header p {
+            color: rgba(255, 255, 255, 0.8);
+            margin: 10px 0 0 0;
+            font-size: 14px;
+        }
+        
+        .form-control {
+            padding: 12px 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            font-size: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--branco);
+        }
+        
+        .form-control:focus {
+            border-color: var(--branco);
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.15);
+            color: var(--branco);
+        }
+        
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .btn-login {
+            background: var(--azul-escuro);
+            color: var(--branco);
+            padding: 14px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            font-size: 16px;
+            width: 100%;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(28, 46, 74, 0.3);
+            background: var(--azul);
+        }
+        
+        .btn-login:active {
+            transform: translateY(0);
+        }
+        
+        .form-label {
+            color: var(--branco);
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .form-label i {
+            margin-right: 8px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .messages {
+            margin-bottom: 20px;
+        }
+        
+        .alert {
+            border-radius: 8px;
+            border: none;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--azul);
+            border-left: 4px solid;
+        }
+        
+        .alert-success {
+            border-left-color: var(--sucesso);
+        }
+        
+        .alert-error, .alert-danger {
+            border-left-color: var(--erro);
+        }
+        
+        .alert-info {
+            border-left-color: var(--info);
+        }
+        
+        .alert-warning {
+            border-left-color: var(--alerta);
+        }
+        
+        .forgot-password {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        
+        .forgot-password a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            font-weight: 500;
+        }
+        
+        .forgot-password a:hover {
+            color: var(--branco);
+            text-decoration: underline;
+        }
+        
+        /* Estilo para os erros do formulário */
+        .errorlist {
+            list-style: none;
+            padding: 0;
+            margin: 5px 0 15px 0;
+            color: #ffcccb;
+            font-size: 13px;
+            background: rgba(220, 53, 69, 0.1);
+            padding: 10px 15px;
+            border-radius: 6px;
+            border-left: 4px solid var(--erro);
+        }
+        
+        .errorlist li {
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .errorlist li:last-child {
+            margin-bottom: 0;
+        }
+        
+        .errorlist li::before {
+            content: "⚠️";
+            margin-right: 8px;
+            font-size: 12px;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 576px) {
+            .login-container {
+                max-width: 95%;
+            }
+            
+            .login-card {
+                padding: 30px 25px;
+            }
+            
+            .logo-img {
+                max-width: 160px;
+                max-height: 160px;
+            }
+            
+            .logo-text {
+                font-size: 24px;
+            }
+            
+            .logo-subtext {
+                font-size: 14px;
+            }
+        }
+        
+        @media (max-width: 400px) {
+            .logo-img {
+                max-width: 140px;
+                max-height: 140px;
+            }
+            
+            .logo-text {
+                font-size: 22px;
+            }
+            
+            .logo-subtext {
+                font-size: 13px;
+            }
+        }
+        
+        /* Loading spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--branco);
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Toggle password button */
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.7);
+            cursor: pointer;
+            padding: 0;
+        }
+        
+        .password-toggle:hover {
+            color: var(--branco);
+        }
+        
+        .password-container {
+            position: relative;
+        }
+        
+        /* Efeito de foco para inputs */
+        .form-control:not(:placeholder-shown) {
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--cinza-claro);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--azul);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--azul-escuro);
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="login-container">
+        <!-- Logo com Imagem PNG -->
+        <div class="logo-container">
+            <div class="logo-img-container">
+                <img src="{% static 'Logotipo/Logotipo 1.png' %}" alt="OX4 Transportes" class="logo-img">
+            </div>
+            
+            <div class="logo-text">OX4 TRANSPORTES</div>
+            <div class="logo-subtext">Sistema de Marcações</div>
+        </div>
+        
+        <!-- Card de Login -->
+        <div class="login-card">
+            <div class="login-header">
+                <h3>Acesso ao Sistema</h3>
+                <p>Entre com suas credenciais para continuar</p>
+            </div>
+            
+            <!-- Mensagens do sistema -->
+            {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {% if message.tags == 'success' %}
+                    <i class="material-icons" style="vertical-align: middle; margin-right: 8px; color: var(--sucesso);">check_circle</i>
+                    {% elif message.tags == 'error' %}
+                    <i class="material-icons" style="vertical-align: middle; margin-right: 8px; color: var(--erro);">error</i>
+                    {% elif message.tags == 'warning' %}
+                    <i class="material-icons" style="vertical-align: middle; margin-right: 8px; color: var(--alerta);">warning</i>
+                    {% else %}
+                    <i class="material-icons" style="vertical-align: middle; margin-right: 8px; color: var(--info);">info</i>
+                    {% endif %}
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            
+            <!-- Formulário de Login -->
+            <form method="post" novalidate id="loginForm">
+                {% csrf_token %}
+                
+                <!-- Campo Usuário -->
+                <div class="mb-3">
+                    <label for="id_username" class="form-label">
+                        <i class="material-icons">person</i>
+                        Nome de Usuário
+                    </label>
+                    <input type="text" 
+                           name="username" 
+                           id="id_username" 
+                           class="form-control" 
+                           placeholder="Digite seu nome de usuário"
+                           value="{{ form.username.value|default:'' }}"
+                           required
+                           autocomplete="username"
+                           autofocus>
+                    {% if form.username.errors %}
+                    <div class="errorlist">
+                        {% for error in form.username.errors %}
+                        <div>{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Campo Senha -->
+                <div class="mb-3">
+                    <label for="id_password" class="form-label">
+                        <i class="material-icons">lock</i>
+                        Senha
+                    </label>
+                    <div class="password-container">
+                        <input type="password" 
+                               name="password" 
+                               id="id_password" 
+                               class="form-control" 
+                               placeholder="Digite sua senha"
+                               required
+                               autocomplete="current-password">
+                        <button type="button" 
+                                id="togglePassword" 
+                                class="password-toggle">
+                            <i class="material-icons">visibility</i>
+                        </button>
+                    </div>
+                    {% if form.password.errors %}
+                    <div class="errorlist">
+                        {% for error in form.password.errors %}
+                        <div>{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Botão de Login -->
+                <button type="submit" class="btn-login" id="submitBtn">
+                    <span id="btnText">
+                        <i class="material-icons" style="vertical-align: middle; margin-right: 8px;">login</i>
+                        Entrar no Sistema
+                    </span>
+                    <span id="btnLoading" style="display: none;">
+                        <span class="spinner"></span>
+                        Autenticando...
+                    </span>
+                </button>
+            </form>
+            
+            <!-- Link para recuperação de senha -->
+            <div class="forgot-password">
+                <a href="#" id="forgotPasswordLink">
+                    <i class="material-icons" style="font-size: 16px; vertical-align: middle; margin-right: 5px;">help_outline</i>
+                    Esqueceu sua senha?
+                </a>
+            </div>
+        </div>
+        
+        <!-- Rodapé -->
+        <div style="text-align: center; margin-top: 25px; color: var(--cinza); font-size: 13px;">
+            <p style="margin: 0; font-weight: 500;">© 2024 OX4 Transportes. Todos os direitos reservados.</p>
+            <p style="margin: 5px 0 0 0; font-size: 12px; color: var(--cinza);">
+                <span style="color: var(--azul); font-weight: 600;">v1.0.0</span> | Sistema de Gestão de Marcações
+            </p>
+        </div>
+    </div>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Script para melhorar a experiência do usuário -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Focar no campo de usuário
+            const usernameField = document.getElementById('id_username');
+            if (usernameField) {
+                usernameField.focus();
+                
+                // Se já tiver valor (após erro), focar no password
+                if (usernameField.value) {
+                    document.getElementById('id_password').focus();
+                }
+            }
+            
+            // Alternar visibilidade da senha
+            const togglePassword = document.getElementById('togglePassword');
+            const passwordField = document.getElementById('id_password');
+            
+            if (togglePassword && passwordField) {
+                togglePassword.addEventListener('click', function() {
+                    const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
+                    passwordField.setAttribute('type', type);
+                    
+                    // Alternar ícone
+                    const icon = this.querySelector('i');
+                    if (type === 'text') {
+                        icon.textContent = 'visibility_off';
+                    } else {
+                        icon.textContent = 'visibility';
+                    }
+                });
+            }
+            
+            // Prevenir envio duplo do formulário
+            const form = document.getElementById('loginForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+            const btnLoading = document.getElementById('btnLoading');
+            
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    // Mostrar loading
+                    btnText.style.display = 'none';
+                    btnLoading.style.display = 'inline';
+                    
+                    // Desabilitar botão
+                    submitBtn.disabled = true;
+                    submitBtn.style.opacity = '0.8';
+                    submitBtn.style.cursor = 'not-allowed';
+                    
+                    // Reativar após 10 segundos (segurança)
+                    setTimeout(() => {
+                        btnText.style.display = 'inline';
+                        btnLoading.style.display = 'none';
+                        submitBtn.disabled = false;
+                        submitBtn.style.opacity = '1';
+                        submitBtn.style.cursor = 'pointer';
+                    }, 10000);
+                });
+            }
+            
+            // Link "Esqueceu senha"
+            const forgotLink = document.getElementById('forgotPasswordLink');
+            if (forgotLink) {
+                forgotLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    alert('Para redefinir sua senha, entre em contato com o administrador do sistema.');
+                });
+            }
+            
+            // Validação em tempo real
+            const inputs = document.querySelectorAll('.form-control');
+            inputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    if (this.value.trim() !== '') {
+                        this.style.borderColor = 'rgba(255, 255, 255, 0.6)';
+                    } else {
+                        this.style.borderColor = 'rgba(255, 255, 255, 0.2)';
+                    }
+                });
+                
+                input.addEventListener('blur', function() {
+                    if (this.value.trim() === '') {
+                        this.style.borderColor = 'rgba(255, 255, 255, 0.2)';
+                    }
+                });
+            });
+            
+            // Enter para submeter
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && !submitBtn.disabled) {
+                    const focused = document.activeElement;
+                    if (focused && (focused.id === 'id_username' || focused.id === 'id_password')) {
+                        e.preventDefault();
+                        form.requestSubmit();
+                    }
+                }
+            });
+            
+            // Adicionar efeito visual ao carregar
+            setTimeout(() => {
+                document.querySelector('.login-container').style.opacity = '1';
+            }, 100);
+            
+            // Remover alertas após 5 segundos
+            setTimeout(() => {
+                document.querySelectorAll('.alert').forEach(alert => {
+                    if (!alert.classList.contains('alert-dismissible')) {
+                        alert.style.opacity = '0';
+                        setTimeout(() => alert.remove(), 300);
+                    }
+                });
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
