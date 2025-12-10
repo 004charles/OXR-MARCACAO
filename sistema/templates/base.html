@@ -20,6 +20,506 @@
             --cinza-escuro: #343A40;
         }
 
+
+        /* Estilos adicionais para as novas funcionalidades */
+
+    /* Painel Diário */
+    .painel-diario {
+        display: flex;
+        overflow-x: auto;
+        gap: 1.5rem;
+        padding: 1rem 0;
+    }
+
+    .funcionario-coluna {
+        min-width: 320px;
+        background: var(--branco);
+        border-radius: 12px;
+        border: 2px solid var(--azul-claro);
+        padding: 1.5rem;
+    }
+
+    .funcionario-header {
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        color: white;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .funcionario-header h4 {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 600;
+    }
+
+    .marcacao-card {
+        background: var(--branco);
+        border-radius: 8px;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        border-left: 4px solid var(--azul);
+        box-shadow: 0 2px 8px rgba(28, 46, 74, 0.1);
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .marcacao-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(28, 46, 74, 0.15);
+    }
+
+    .marcacao-card.prioridade-alta {
+        border-left-color: #f44336;
+        background: rgba(244, 67, 54, 0.05);
+    }
+
+    .marcacao-card.prioridade-urgente {
+        border-left-color: #d32f2f;
+        background: rgba(211, 47, 47, 0.1);
+        animation: pulseUrgent 2s infinite;
+    }
+
+    @keyframes pulseUrgent {
+        0%, 100% {
+            opacity: 1;
+        }
+        50% {
+            opacity: 0.9;
+        }
+    }
+
+    .marcacao-horario {
+        font-weight: 700;
+        color: var(--azul);
+        font-size: 0.9rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .marcacao-cliente {
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+        color: var(--cinza-escuro);
+    }
+
+    .marcacao-servico {
+        color: var(--cinza);
+        font-size: 0.85rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .marcacao-alerta {
+        background: rgba(255, 193, 7, 0.1);
+        border: 1px solid rgba(255, 193, 7, 0.3);
+        border-radius: 4px;
+        padding: 0.5rem;
+        margin-top: 0.5rem;
+        font-size: 0.8rem;
+        color: #ff9800;
+    }
+
+    /* Painel Semanal */
+    .painel-semanal {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .dia-semana {
+        background: var(--branco);
+        border-radius: 12px;
+        border: 2px solid var(--azul-claro);
+        padding: 1rem;
+        min-height: 400px;
+    }
+
+    .dia-header {
+        text-align: center;
+        padding-bottom: 0.75rem;
+        margin-bottom: 0.75rem;
+        border-bottom: 2px solid var(--azul-claro);
+    }
+
+    .dia-nome {
+        font-weight: 700;
+        color: var(--azul);
+        margin-bottom: 0.25rem;
+    }
+
+    .dia-data {
+        color: var(--cinza);
+        font-size: 0.9rem;
+    }
+
+    .marcacao-dia {
+        padding: 0.75rem;
+        margin-bottom: 0.75rem;
+        border-radius: 6px;
+        background: var(--azul-claro);
+        border-left: 3px solid var(--azul);
+        font-size: 0.85rem;
+    }
+
+    .marcacao-dia h5 {
+        margin: 0 0 0.25rem 0;
+        font-size: 0.9rem;
+        color: var(--azul);
+    }
+
+    /* Histórico do Cliente */
+    .historico-timeline {
+        position: relative;
+        padding-left: 2rem;
+    }
+
+    .historico-timeline::before {
+        content: '';
+        position: absolute;
+        left: 0.5rem;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: var(--azul-claro);
+    }
+
+    .historico-item {
+        position: relative;
+        margin-bottom: 1.5rem;
+        padding: 1rem;
+        background: var(--branco);
+        border-radius: 8px;
+        border: 2px solid var(--azul-claro);
+    }
+
+    .historico-item::before {
+        content: '';
+        position: absolute;
+        left: -2.2rem;
+        top: 1rem;
+        width: 1rem;
+        height: 1rem;
+        border-radius: 50%;
+        background: var(--azul);
+        z-index: 1;
+    }
+
+    .historico-item.importante {
+        border-color: #ff9800;
+        background: rgba(255, 193, 7, 0.05);
+    }
+
+    .historico-item.importante::before {
+        background: #ff9800;
+    }
+
+    .historico-tipo {
+        display: inline-block;
+        padding: 0.25rem 0.5rem;
+        background: var(--azul);
+        color: white;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .historico-titulo {
+        font-weight: 600;
+        color: var(--azul);
+        margin-bottom: 0.5rem;
+    }
+
+    .historico-descricao {
+        color: var(--cinza);
+        margin-bottom: 0.5rem;
+    }
+
+    .historico-data {
+        color: var(--cinza);
+        font-size: 0.8rem;
+    }
+
+    /* Relatórios */
+    .relatorio-card {
+        background: var(--branco);
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        border: 2px solid var(--azul-claro);
+    }
+
+    .relatorio-card h4 {
+        color: var(--azul);
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid var(--azul-claro);
+    }
+
+    .relatorio-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .relatorio-item {
+        background: var(--azul-claro);
+        padding: 1rem;
+        border-radius: 8px;
+    }
+
+    .relatorio-label {
+        font-size: 0.85rem;
+        color: var(--cinza);
+        margin-bottom: 0.25rem;
+    }
+
+    .relatorio-valor {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--azul);
+    }
+
+    /* Filtros */
+    .filtros-container {
+        background: var(--branco);
+        padding: 1.5rem;
+        border-radius: 12px;
+        margin-bottom: 2rem;
+        border: 2px solid var(--azul-claro);
+    }
+
+    .filtros-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .filtros-actions {
+        display: flex;
+        gap: 1rem;
+        justify-content: flex-end;
+    }
+
+    /* Botões de ação */
+    .btn-action {
+        padding: 0.5rem 1rem;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 500;
+        font-size: 0.9rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: all 0.3s ease;
+    }
+
+    .btn-action-sm {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.8rem;
+    }
+
+    .btn-verde {
+        background: #4caf50;
+        color: white;
+    }
+
+    .btn-verde:hover {
+        background: #388e3c;
+    }
+
+    .btn-vermelho {
+        background: #f44336;
+        color: white;
+    }
+
+    .btn-vermelho:hover {
+        background: #d32f2f;
+    }
+
+    .btn-amarelo {
+        background: #ff9800;
+        color: white;
+    }
+
+    .btn-amarelo:hover {
+        background: #f57c00;
+    }
+
+    /* Badges de prioridade */
+    .badge-prioridade {
+        padding: 0.25rem 0.5rem;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        display: inline-block;
+    }
+
+    .prioridade-baixa { 
+        background: rgba(76, 175, 80, 0.1); 
+        color: #4caf50;
+        border: 1px solid #4caf50; 
+    }
+    .prioridade-normal { 
+        background: rgba(33, 150, 243, 0.1); 
+        color: #2196f3;
+        border: 1px solid #2196f3; 
+    }
+    .prioridade-alta { 
+        background: rgba(255, 193, 7, 0.1); 
+        color: #ff9800;
+        border: 1px solid #ff9800; 
+    }
+    .prioridade-urgente { 
+        background: rgba(244, 67, 54, 0.1); 
+        color: #f44336;
+        border: 1px solid #f44336; 
+    }
+
+    /* Controles de data */
+    .date-navigation {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .date-display {
+        flex: 1;
+        text-align: center;
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--azul);
+    }
+
+    /* Indicadores em tempo real */
+    .realtime-indicator {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .connection-status {
+        background: var(--azul);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        box-shadow: 0 2px 10px rgba(28, 46, 74, 0.3);
+        animation: slideInRight 0.3s ease;
+    }
+
+    .connection-status.connected {
+        background: #4caf50;
+    }
+
+    .connection-status.disconnected {
+        background: #f44336;
+        animation: pulse 1.5s infinite;
+    }
+
+    .connection-status .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: white;
+        animation: pulseDot 2s infinite;
+    }
+
+    @keyframes slideInRight {
+        from {
+            transform: translateX(100%);
+            opacity: 0;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes pulse {
+        0%, 100% {
+            opacity: 1;
+        }
+        50% {
+            opacity: 0.7;
+        }
+    }
+
+    @keyframes pulseDot {
+        0%, 100% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.5);
+        }
+    }
+
+    /* Badge de novas atualizações */
+    .update-badge {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background: #f44336;
+        color: white;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.7rem;
+        font-weight: bold;
+        animation: bounce 0.5s;
+    }
+
+    @keyframes bounce {
+        0%, 100% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.2);
+        }
+    }
+
+    /* Efeito de realce para atualizações */
+    .highlight-update {
+        animation: highlight 1s ease;
+    }
+
+    @keyframes highlight {
+        0% {
+            background-color: rgba(76, 175, 80, 0.3);
+        }
+        100% {
+            background-color: transparent;
+        }
+    }
+
+    /* Loading spinner para operações em tempo real */
+    .realtime-spinner {
+        border: 2px solid var(--azul-claro);
+        border-top: 2px solid var(--azul);
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        animation: spin 1s linear infinite;
+        display: inline-block;
+        vertical-align: middle;
+        margin-right: 0.5rem;
+    }
+
         * {
             margin: 0;
             padding: 0;
@@ -1599,7 +2099,1540 @@
     </div>
     {% endif %}
 
+
+
+    <!-- Modal 11: Painel Diário -->
+<div class="modal-overlay" id="painelDiarioModal">
+    <div class="modal" style="max-width: 95%;">
+        <div class="modal-header">
+            <h2><i class="material-icons">dashboard</i> Painel Diário</h2>
+            <button class="close-modal" onclick="closeModal('painelDiarioModal')">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="date-navigation">
+                <button class="btn btn-secondary" onclick="mudarDataPainel(-1)">
+                    <i class="material-icons">chevron_left</i> Dia Anterior
+                </button>
+                <div class="date-display" id="painelDataDisplay">Carregando...</div>
+                <button class="btn btn-secondary" onclick="mudarDataPainel(1)">
+                    Próximo Dia <i class="material-icons">chevron_right</i>
+                </button>
+                <button class="btn btn-primary" onclick="carregarPainelDiario()">
+                    <i class="material-icons">refresh</i> Atualizar
+                </button>
+            </div>
+            <div id="painelDiarioContent">
+                <div class="spinner"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal 12: Painel Semanal -->
+<div class="modal-overlay" id="painelSemanalModal">
+    <div class="modal" style="max-width: 95%;">
+        <div class="modal-header">
+            <h2><i class="material-icons">view_week</i> Painel Semanal</h2>
+            <button class="close-modal" onclick="closeModal('painelSemanalModal')">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="date-navigation">
+                <button class="btn btn-secondary" onclick="mudarSemanaPainel(-1)">
+                    <i class="material-icons">chevron_left</i> Semana Anterior
+                </button>
+                <div class="date-display" id="painelSemanalDisplay">Carregando...</div>
+                <button class="btn btn-secondary" onclick="mudarSemanaPainel(1)">
+                    Próxima Semana <i class="material-icons">chevron_right</i>
+                </button>
+            </div>
+            <div id="painelSemanalContent">
+                <div class="spinner"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal 13: Histórico do Cliente -->
+<div class="modal-overlay" id="historicoClienteModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h2><i class="material-icons">history</i> Histórico do Cliente</h2>
+            <button class="close-modal" onclick="closeModal('historicoClienteModal')">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="modal-tabs">
+                <button class="tab active" onclick="switchTab('historico', 'infoTab')">Informações</button>
+                <button class="tab" onclick="switchTab('historico', 'marcacoesTab')">Marcações</button>
+                <button class="tab" onclick="switchTab('historico', 'historicoTab')">Histórico</button>
+                <button class="tab" onclick="switchTab('historico', 'novoRegistroTab')">Novo Registro</button>
+            </div>
+            
+            <div id="historico-infoTab" class="tab-content active">
+                <div id="clienteHistoricoInfo">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+            
+            <div id="historico-marcacoesTab" class="tab-content">
+                <div id="clienteMarcacoesList">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+            
+            <div id="historico-historicoTab" class="tab-content">
+                <div id="clienteHistoricoList">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+            
+            <div id="historico-novoRegistroTab" class="tab-content">
+                <form id="novoHistoricoForm">
+                    <div class="form-group">
+                        <label>Tipo de Registro</label>
+                        <select class="form-control" name="tipo" required>
+                            <option value="">Selecione o tipo</option>
+                            <option value="observacao">Observação</option>
+                            <option value="problema">Problema/Reclamação</option>
+                            <option value="elogio">Elogio</option>
+                            <option value="marcacao">Informação de Marcação</option>
+                            <option value="pagamento">Informação de Pagamento</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Título *</label>
+                        <input type="text" class="form-control" name="titulo" required placeholder="Ex: Cliente sempre chega atrasado">
+                    </div>
+                    <div class="form-group">
+                        <label>Descrição *</label>
+                        <textarea class="form-control" name="descricao" rows="4" required placeholder="Descreva em detalhes..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" name="importante" class="form-check-input">
+                            Marcar como importante (aparecerá como alerta nas próximas marcações)
+                        </label>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="switchTab('historico', 'historicoTab')">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="material-icons">save</i> Salvar Registro
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal 14: Funcionários -->
+<div class="modal-overlay" id="funcionariosModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h2><i class="material-icons">engineering</i> Funcionários</h2>
+            <button class="close-modal" onclick="closeModal('funcionariosModal')">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div style="margin-bottom: 1.5rem; display: flex; gap: 1rem;">
+                <button class="btn btn-primary" onclick="showModal('novoFuncionarioModal')">
+                    <i class="material-icons">person_add</i> Novo Funcionário
+                </button>
+                <div style="flex: 1;">
+                    <input type="text" class="form-control" id="searchFuncionarios" 
+                           placeholder="Buscar funcionário..." onkeyup="filterFuncionarios(this.value)">
+                </div>
+            </div>
+            <div id="funcionariosList" class="client-list">
+                <div class="spinner"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal 15: Novo Funcionário -->
+<div class="modal-overlay" id="novoFuncionarioModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h2><i class="material-icons">person_add</i> Novo Funcionário</h2>
+            <button class="close-modal" onclick="closeModal('novoFuncionarioModal')">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="funcionarioForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Usuário do Sistema (opcional)</label>
+                        <select class="form-control" name="usuario">
+                            <option value="">Selecione um usuário</option>
+                            <!-- Usuários serão carregados via AJAX -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Nome Completo *</label>
+                        <input type="text" class="form-control" name="nome" required placeholder="Nome do funcionário">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Telefone *</label>
+                        <input type="tel" class="form-control" name="telefone" required placeholder="Telefone">
+                    </div>
+                    <div class="form-group">
+                        <label>E-mail *</label>
+                        <input type="email" class="form-control" name="email" required placeholder="E-mail">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Especialidade</label>
+                        <input type="text" class="form-control" name="especialidade" placeholder="Ex: Mecânico, Motorista">
+                    </div>
+                    <div class="form-group">
+                        <label>Cor na Agenda</label>
+                        <input type="color" class="form-control" name="cor_agenda" value="#1C2E4A">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Horário de Trabalho (Início)</label>
+                        <input type="time" class="form-control" name="horario_trabalho_inicio" value="08:00">
+                    </div>
+                    <div class="form-group">
+                        <label>Horário de Trabalho (Fim)</label>
+                        <input type="time" class="form-control" name="horario_trabalho_fim" value="17:00">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select class="form-control" name="status">
+                            <option value="ativo">Ativo</option>
+                            <option value="inativo">Inativo</option>
+                            <option value="ferias">Férias</option>
+                            <option value="licenca">Licença</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="display: flex; align-items: center; padding-top: 1.5rem;">
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" name="disponivel" class="form-check-input" checked>
+                            Disponível para marcações
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Observações</label>
+                    <textarea class="form-control" name="observacoes" rows="3" placeholder="Observações sobre o funcionário..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('novoFuncionarioModal')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="material-icons">save</i> Salvar Funcionário
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal 16: Relatórios Avançados -->
+<div class="modal-overlay" id="relatoriosAvancadosModal">
+    <div class="modal" style="max-width: 95%;">
+        <div class="modal-header">
+            <h2><i class="material-icons">analytics</i> Relatórios Avançados</h2>
+            <button class="close-modal" onclick="closeModal('relatoriosAvancadosModal')">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="filtros-container">
+                <h4 style="color: var(--azul); margin-bottom: 1rem;">Filtros do Relatório</h4>
+                <form id="filtroRelatorioForm">
+                    <div class="filtros-grid">
+                        <div class="form-group">
+                            <label>Data Início</label>
+                            <input type="date" class="form-control" name="data_inicio">
+                        </div>
+                        <div class="form-group">
+                            <label>Data Fim</label>
+                            <input type="date" class="form-control" name="data_fim">
+                        </div>
+                        <div class="form-group">
+                            <label>Funcionário</label>
+                            <select class="form-control" name="funcionario">
+                                <option value="">Todos os funcionários</option>
+                                <!-- Funcionários serão carregados via AJAX -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Tipo de Serviço</label>
+                            <select class="form-control" name="tipo_servico">
+                                <option value="">Todos os serviços</option>
+                                <!-- Serviços serão carregados via AJAX -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Status</label>
+                            <select class="form-control" name="status">
+                                <option value="">Todos os status</option>
+                                <option value="pendente">Pendente</option>
+                                <option value="confirmado">Confirmado</option>
+                                <option value="em_andamento">Em Andamento</option>
+                                <option value="concluido">Concluído</option>
+                                <option value="cancelado">Cancelado</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Agrupar por</label>
+                            <select class="form-control" name="agrupar_por">
+                                <option value="dia">Dia</option>
+                                <option value="semana">Semana</option>
+                                <option value="mes">Mês</option>
+                                <option value="funcionario">Funcionário</option>
+                                <option value="servico">Serviço</option>
+                                <option value="cliente">Cliente</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="filtros-actions">
+                        <button type="button" class="btn btn-secondary" onclick="limparFiltros()">
+                            <i class="material-icons">clear</i> Limpar Filtros
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="material-icons">search</i> Gerar Relatório
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <div id="relatorioResultado">
+                <div class="empty-state">
+                    <i class="material-icons">analytics</i>
+                    <h3>Nenhum relatório gerado</h3>
+                    <p>Configure os filtros e clique em "Gerar Relatório"</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal 17: Configurações de Notificação -->
+<div class="modal-overlay" id="configNotificacoesModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h2><i class="material-icons">notifications_active</i> Configurações de Notificação</h2>
+            <button class="close-modal" onclick="closeModal('configNotificacoesModal')">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div id="configNotificacoesList">
+                <div class="spinner"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal 18: Verificar Disponibilidade -->
+<div class="modal-overlay" id="verificarDisponibilidadeModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h2><i class="material-icons">schedule</i> Verificar Disponibilidade</h2>
+            <button class="close-modal" onclick="closeModal('verificarDisponibilidadeModal')">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="disponibilidadeForm">
+                <div class="form-group">
+                    <label>Funcionário</label>
+                    <select class="form-control" id="disponibilidadeFuncionario" required>
+                        <option value="">Selecione um funcionário</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Data</label>
+                        <input type="date" class="form-control" id="disponibilidadeData" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Horário</label>
+                        <input type="time" class="form-control" id="disponibilidadeHora" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Duração Estimada (horas)</label>
+                    <input type="number" class="form-control" id="disponibilidadeDuracao" value="1" min="1" max="8">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('verificarDisponibilidadeModal')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="material-icons">search</i> Verificar Disponibilidade
+                    </button>
+                </div>
+            </form>
+            <div id="disponibilidadeResultado" style="margin-top: 1.5rem; display: none;">
+                <div class="alert" id="disponibilidadeAlert" style="padding: 1rem; border-radius: 8px;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal 19: Enviar Lembrete -->
+<div class="modal-overlay" id="enviarLembreteModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h2><i class="material-icons">alarm</i> Enviar Lembrete</h2>
+            <button class="close-modal" onclick="closeModal('enviarLembreteModal')">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div id="lembreteMarcacaoInfo" style="margin-bottom: 1.5rem;">
+                <div class="spinner"></div>
+            </div>
+            <form id="lembreteForm">
+                <div class="form-group">
+                    <label>Tipo de Lembrete</label>
+                    <select class="form-control" name="tipo" required>
+                        <option value="lembrete_24h">Lembrete 24h antes</option>
+                        <option value="lembrete_1h">Lembrete 1h antes</option>
+                        <option value="confirmacao">Confirmação imediata</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="enviar_email" class="form-check-input" checked>
+                        Enviar por e-mail
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="enviar_sms" class="form-check-input">
+                        Enviar por SMS (se disponível)
+                    </label>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('enviarLembreteModal')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="material-icons">send</i> Enviar Lembrete
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Indicador de Conexão em Tempo Real -->
+<div class="realtime-indicator">
+    <div class="connection-status connected" id="connectionStatus">
+        <div class="status-dot"></div>
+        <span>Conectado</span>
+    </div>
+</div>
+
     <script>
+        // ========== FUNCIONÁRIOS ==========
+async function carregarFuncionarios() {
+    const container = document.getElementById('funcionariosList');
+    container.innerHTML = '<div class="spinner"></div>';
+    
+    try {
+        const response = await fetch('/api/funcionarios/');
+        const data = await response.json();
+        
+        container.innerHTML = '';
+        
+        if (!data.funcionarios || data.funcionarios.length === 0) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <i class="material-icons">engineering</i>
+                    <h3>Nenhum funcionário cadastrado</h3>
+                    <p>Adicione os funcionários da sua empresa</p>
+                </div>
+            `;
+            return;
+        }
+        
+        let html = '';
+        data.funcionarios.forEach(funcionario => {
+            const statusClass = funcionario.disponivel ? 'status-confirmado' : 'status-cancelado';
+            const statusText = funcionario.disponivel ? 'Disponível' : 'Indisponível';
+            
+            html += `
+                <div class="client-item">
+                    <div class="client-info">
+                        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                            <div style="width: 12px; height: 12px; border-radius: 50%; background: ${funcionario.cor_agenda};"></div>
+                            <h4>${funcionario.nome}</h4>
+                            <small class="${statusClass}" style="font-size: 0.75rem;">${statusText}</small>
+                        </div>
+                        <p>${funcionario.codigo} • ${funcionario.especialidade || 'Sem especialidade'}</p>
+                        <div style="display: flex; gap: 1rem; margin-top: 0.5rem;">
+                            <small style="color: var(--azul);">
+                                <i class="material-icons" style="font-size: 0.8rem;">phone</i>
+                                ${funcionario.telefone}
+                            </small>
+                            <small style="color: var(--azul);">
+                                <i class="material-icons" style="font-size: 0.8rem;">schedule</i>
+                                ${funcionario.marcacoes_hoje} marcações hoje
+                            </small>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button class="action-btn" onclick="verFuncionario(${funcionario.id})" title="Ver detalhes">
+                            <i class="material-icons">visibility</i>
+                        </button>
+                        <button class="action-btn" onclick="editarFuncionario(${funcionario.id})" title="Editar">
+                            <i class="material-icons">edit</i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        });
+        
+        container.innerHTML = html;
+    } catch (error) {
+        console.error('Erro ao carregar funcionários:', error);
+        container.innerHTML = `
+            <div class="empty-state">
+                <i class="material-icons">error</i>
+                <h3>Erro ao carregar funcionários</h3>
+                <p>Tente novamente mais tarde</p>
+            </div>
+        `;
+    }
+}
+
+function filterFuncionarios(query) {
+    const container = document.getElementById('funcionariosList');
+    const items = container.querySelectorAll('.client-item');
+    
+    items.forEach(item => {
+        const text = item.textContent.toLowerCase();
+        if (text.includes(query.toLowerCase())) {
+            item.style.display = 'flex';
+        } else {
+            item.style.display = 'none';
+        }
+    });
+}
+
+async function verFuncionario(funcionarioId) {
+    try {
+        const response = await fetch(`/api/funcionarios/${funcionarioId}/`);
+        const data = await response.json();
+        
+        // Cria um modal temporário para mostrar os detalhes
+        const modalHtml = `
+            <div class="modal-overlay" id="funcionarioDetailModal">
+                <div class="modal">
+                    <div class="modal-header" style="background: ${data.funcionario.cor_agenda};">
+                        <h2><i class="material-icons">engineering</i> ${data.funcionario.nome}</h2>
+                        <button class="close-modal" onclick="closeModal('funcionarioDetailModal')">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                            <div class="stat-card">
+                                <div class="stat-value">${data.estatisticas.total_marcacoes}</div>
+                                <div class="stat-label">Total de Marcações</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">${data.estatisticas.marcacoes_mes}</div>
+                                <div class="stat-label">Este Mês</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-value">${data.estatisticas.taxa_conclusao}%</div>
+                                <div class="stat-label">Taxa de Conclusão</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <h4 style="color: var(--azul); margin-bottom: 1rem;">
+                                <i class="material-icons">info</i> Informações do Funcionário
+                            </h4>
+                            <div style="background: var(--azul-claro); padding: 1.5rem; border-radius: 8px;">
+                                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+                                    <div>
+                                        <strong style="color: var(--azul); display: block;">Código</strong>
+                                        <span>${data.funcionario.codigo}</span>
+                                    </div>
+                                    <div>
+                                        <strong style="color: var(--azul); display: block;">Telefone</strong>
+                                        <span>${data.funcionario.telefone}</span>
+                                    </div>
+                                    <div>
+                                        <strong style="color: var(--azul); display: block;">E-mail</strong>
+                                        <span>${data.funcionario.email}</span>
+                                    </div>
+                                    <div>
+                                        <strong style="color: var(--azul); display: block;">Status</strong>
+                                        <span class="badge ${data.funcionario.status === 'ativo' ? 'badge-confirmado' : 'badge-cancelado'}">
+                                            ${data.funcionario.status_display}
+                                        </span>
+                                    </div>
+                                    <div>
+                                        <strong style="color: var(--azul); display: block;">Horário de Trabalho</strong>
+                                        <span>${data.funcionario.horario_inicio} - ${data.funcionario.horario_fim}</span>
+                                    </div>
+                                    <div>
+                                        <strong style="color: var(--azul); display: block;">Data de Admissão</strong>
+                                        <span>${data.funcionario.data_admissao}</span>
+                                    </div>
+                                </div>
+                                ${data.funcionario.observacoes ? `
+                                <div style="margin-top: 1rem;">
+                                    <strong style="color: var(--azul); display: block;">Observações</strong>
+                                    <p style="margin-top: 0.5rem;">${data.funcionario.observacoes}</p>
+                                </div>
+                                ` : ''}
+                            </div>
+                        </div>
+                        
+                        ${data.marcacoes_hoje.length > 0 ? `
+                        <div class="form-group">
+                            <h4 style="color: var(--azul); margin-bottom: 1rem;">
+                                <i class="material-icons">schedule</i> Marcações de Hoje
+                            </h4>
+                            <div class="client-list" style="max-height: 300px;">
+                                ${data.marcacoes_hoje.map(marcacao => `
+                                    <div class="client-item">
+                                        <div class="client-info">
+                                            <h4>${marcacao.cliente}</h4>
+                                            <p>${marcacao.hora} - ${marcacao.servico}</p>
+                                            <div style="display: flex; gap: 1rem; margin-top: 0.5rem;">
+                                                <span class="badge badge-${marcacao.status}">${marcacao.status_display}</span>
+                                                ${marcacao.prioridade !== 'normal' ? `
+                                                <span class="badge prioridade-${marcacao.prioridade}">${marcacao.prioridade}</span>
+                                                ` : ''}
+                                            </div>
+                                            ${marcacao.observacoes_importantes ? `
+                                            <div class="marcacao-alerta">
+                                                <i class="material-icons" style="font-size: 0.8rem; vertical-align: middle;">warning</i>
+                                                ${marcacao.observacoes_importantes}
+                                            </div>
+                                            ` : ''}
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        ` : ''}
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        // Adiciona o modal ao body
+        document.body.insertAdjacentHTML('beforeend', modalHtml);
+        
+        // Mostra o modal
+        document.getElementById('funcionarioDetailModal').style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        
+    } catch (error) {
+        console.error('Erro ao carregar funcionário:', error);
+        showToast('Erro ao carregar informações do funcionário!', 'error');
+    }
+}
+
+// ========== PAINEL DIÁRIO ==========
+let painelDataAtual = new Date();
+
+async function carregarPainelDiario() {
+    const container = document.getElementById('painelDiarioContent');
+    const dataDisplay = document.getElementById('painelDataDisplay');
+    
+    container.innerHTML = '<div class="spinner"></div>';
+    
+    const dataStr = painelDataAtual.toISOString().split('T')[0];
+    
+    try {
+        const response = await fetch(`/api/painel/diario/?data=${dataStr}`);
+        const data = await response.json();
+        
+        // Atualiza display da data
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        dataDisplay.textContent = new Date(data.data_iso).toLocaleDateString('pt-BR', options);
+        
+        // Renderiza o painel
+        if (data.painel.length === 0) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <i class="material-icons">event_note</i>
+                    <h3>Nenhuma marcação para este dia</h3>
+                    <p>Não há marcações agendadas para ${data.data}</p>
+                </div>
+            `;
+            return;
+        }
+        
+        let html = `<div class="painel-diario">`;
+        
+        data.painel.forEach(funcionario => {
+            if (funcionario.total === 0) return;
+            
+            html += `
+                <div class="funcionario-coluna">
+                    <div class="funcionario-header" style="background: ${funcionario.funcionario.cor};">
+                        <i class="material-icons">person</i>
+                        <div style="flex: 1;">
+                            <h4>${funcionario.funcionario.nome}</h4>
+                            <small style="opacity: 0.9;">${funcionario.funcionario.codigo}</small>
+                        </div>
+                        <span class="badge" style="background: rgba(255,255,255,0.2);">${funcionario.total}</span>
+                    </div>
+                    
+                    ${funcionario.marcacoes.map(marcacao => `
+                        <div class="marcacao-card ${marcacao.prioridade !== 'normal' ? `prioridade-${marcacao.prioridade}` : ''}" 
+                             onclick="viewMarcacaoDetails(${marcacao.id})">
+                            <div class="marcacao-horario">
+                                ${marcacao.hora_inicio} - ${marcacao.hora_fim}
+                                <span class="badge ${marcacao.badge_class}" style="float: right;">${marcacao.status_display}</span>
+                            </div>
+                            <div class="marcacao-cliente">${marcacao.cliente}</div>
+                            <div class="marcacao-servico">${marcacao.servico}</div>
+                            <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+                                <small style="color: var(--cinza);">
+                                    <i class="material-icons" style="font-size: 0.8rem;">location_on</i>
+                                    ${marcacao.origem} → ${marcacao.destino}
+                                </small>
+                            </div>
+                            ${marcacao.prioridade !== 'normal' ? `
+                            <div style="margin-top: 0.5rem;">
+                                <span class="badge-prioridade prioridade-${marcacao.prioridade}">
+                                    ${marcacao.prioridade_display}
+                                </span>
+                            </div>
+                            ` : ''}
+                            ${marcacao.observacoes_importantes ? `
+                            <div class="marcacao-alerta">
+                                <i class="material-icons" style="font-size: 0.8rem; vertical-align: middle;">warning</i>
+                                ${marcacao.observacoes_importantes}
+                            </div>
+                            ` : ''}
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        });
+        
+        html += `</div>`;
+        container.innerHTML = html;
+        
+    } catch (error) {
+        console.error('Erro ao carregar painel diário:', error);
+        container.innerHTML = `
+            <div class="empty-state">
+                <i class="material-icons">error</i>
+                <h3>Erro ao carregar painel</h3>
+                <p>Tente novamente mais tarde</p>
+            </div>
+        `;
+    }
+}
+
+function mudarDataPainel(dias) {
+    painelDataAtual.setDate(painelDataAtual.getDate() + dias);
+    carregarPainelDiario();
+}
+
+// ========== PAINEL SEMANAL ==========
+let painelSemanaAtual = new Date();
+painelSemanaAtual.setDate(painelSemanaAtual.getDate() - painelSemanaAtual.getDay()); // Domingo da semana atual
+
+async function carregarPainelSemanal() {
+    const container = document.getElementById('painelSemanalContent');
+    const dataDisplay = document.getElementById('painelSemanalDisplay');
+    
+    container.innerHTML = '<div class="spinner"></div>';
+    
+    const dataStr = painelSemanaAtual.toISOString().split('T')[0];
+    
+    try {
+        const response = await fetch(`/api/painel/semanal/?data_inicio=${dataStr}`);
+        const data = await response.json();
+        
+        // Atualiza display da semana
+        dataDisplay.textContent = `Semana: ${data.semana_inicio} a ${data.semana_fim}`;
+        
+        // Renderiza o painel semanal
+        if (data.total_semana === 0) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <i class="material-icons">calendar_today</i>
+                    <h3>Nenhuma marcação para esta semana</h3>
+                    <p>Não há marcações agendadas para esta semana</p>
+                </div>
+            `;
+            return;
+        }
+        
+        let html = `<div class="painel-semanal">`;
+        
+        data.dias.forEach(dia => {
+            html += `
+                <div class="dia-semana">
+                    <div class="dia-header">
+                        <div class="dia-nome">${dia.dia_semana}</div>
+                        <div class="dia-data">${dia.data}</div>
+                        ${dia.total > 0 ? `<small style="color: var(--azul);">${dia.total} marcações</small>` : ''}
+                    </div>
+                    
+                    ${dia.marcacoes.map(marcacao => `
+                        <div class="marcacao-dia" style="border-left-color: ${marcacao.funcionario_cor};" 
+                             onclick="viewMarcacaoDetails(${marcacao.id})">
+                            <h5>${marcacao.cliente}</h5>
+                            <div style="font-size: 0.8rem; color: var(--cinza); margin-bottom: 0.25rem;">
+                                ${marcacao.hora} • ${marcacao.servico}
+                            </div>
+                            <div style="display: flex; gap: 0.5rem; font-size: 0.75rem;">
+                                <span class="badge badge-${marcacao.status}">${marcacao.status}</span>
+                                ${marcacao.prioridade !== 'normal' ? `
+                                <span class="badge-prioridade prioridade-${marcacao.prioridade}">${marcacao.prioridade}</span>
+                                ` : ''}
+                            </div>
+                            <div style="font-size: 0.75rem; margin-top: 0.25rem; color: var(--cinza);">
+                                <i class="material-icons" style="font-size: 0.7rem;">person</i>
+                                ${marcacao.funcionario}
+                            </div>
+                        </div>
+                    `).join('')}
+                    
+                    ${dia.marcacoes.length === 0 ? `
+                    <div style="text-align: center; padding: 2rem 1rem; color: var(--cinza);">
+                        <i class="material-icons">event_busy</i>
+                        <p style="margin-top: 0.5rem; font-size: 0.9rem;">Nenhuma marcação</p>
+                    </div>
+                    ` : ''}
+                </div>
+            `;
+        });
+        
+        html += `</div>`;
+        
+        // Adiciona estatísticas
+        html += `
+            <div style="grid-column: 1 / -1; background: var(--azul-claro); padding: 1.5rem; border-radius: 12px; margin-top: 1rem;">
+                <h4 style="color: var(--azul); margin-bottom: 1rem;">Estatísticas da Semana</h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem;">
+                    <div>
+                        <div class="relatorio-label">Total de Marcações</div>
+                        <div class="relatorio-valor">${data.total_semana}</div>
+                    </div>
+                    <div>
+                        <div class="relatorio-label">Dias com marcações</div>
+                        <div class="relatorio-valor">${data.dias.filter(d => d.total > 0).length}</div>
+                    </div>
+                    <div>
+                        <div class="relatorio-label">Dia mais ocupado</div>
+                        <div class="relatorio-valor">${data.dias.reduce((max, d) => d.total > max.total ? d : max, {total: 0}).dia_semana}</div>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        container.innerHTML = html;
+        
+    } catch (error) {
+        console.error('Erro ao carregar painel semanal:', error);
+        container.innerHTML = `
+            <div class="empty-state">
+                <i class="material-icons">error</i>
+                <h3>Erro ao carregar painel</h3>
+                <p>Tente novamente mais tarde</p>
+            </div>
+        `;
+    }
+}
+
+function mudarSemanaPainel(semanas) {
+    painelSemanaAtual.setDate(painelSemanaAtual.getDate() + (semanas * 7));
+    carregarPainelSemanal();
+}
+
+// ========== HISTÓRICO DO CLIENTE ==========
+let clienteHistoricoAtual = null;
+
+async function carregarHistoricoCliente(clienteId) {
+    clienteHistoricoAtual = clienteId;
+    
+    try {
+        const response = await fetch(`/api/clientes/${clienteId}/historico/`);
+        const data = await response.json();
+        
+        // Aba de Informações
+        document.getElementById('clienteHistoricoInfo').innerHTML = `
+            <div style="background: var(--azul-claro); padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem;">
+                <h4 style="color: var(--azul); margin-bottom: 1rem;">Informações do Cliente</h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+                    <div>
+                        <strong style="color: var(--azul); display: block;">Nome</strong>
+                        <span>${data.cliente.nome}</span>
+                    </div>
+                    <div>
+                        <strong style="color: var(--azul); display: block;">Telefone</strong>
+                        <span>${data.cliente.telefone}</span>
+                    </div>
+                    <div>
+                        <strong style="color: var(--azul); display: block;">E-mail</strong>
+                        <span>${data.cliente.email || 'Não informado'}</span>
+                    </div>
+                    <div>
+                        <strong style="color: var(--azul); display: block;">Tipo</strong>
+                        <span>${data.cliente.tipo}</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="background: var(--azul-claro); padding: 1.5rem; border-radius: 8px;">
+                <h4 style="color: var(--azul); margin-bottom: 1rem;">Estatísticas</h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                    <div class="relatorio-item">
+                        <div class="relatorio-label">Total de Marcações</div>
+                        <div class="relatorio-valor">${data.estatisticas.total_marcacoes}</div>
+                    </div>
+                    <div class="relatorio-item">
+                        <div class="relatorio-label">Taxa de Conclusão</div>
+                        <div class="relatorio-valor">${data.estatisticas.taxa_conclusao}%</div>
+                    </div>
+                    <div class="relatorio-item">
+                        <div class="relatorio-label">Valor Total Gasto</div>
+                        <div class="relatorio-valor">${data.estatisticas.valor_total.toLocaleString('pt-AO')} Kz</div>
+                    </div>
+                    <div class="relatorio-item">
+                        <div class="relatorio-label">Valor Médio por Serviço</div>
+                        <div class="relatorio-valor">${data.estatisticas.valor_medio.toLocaleString('pt-AO')} Kz</div>
+                    </div>
+                </div>
+                
+                ${data.servicos_frequentes.length > 0 ? `
+                <div style="margin-top: 1.5rem;">
+                    <h5 style="color: var(--azul); margin-bottom: 0.75rem;">Serviços Mais Frequentes</h5>
+                    <div class="client-list" style="max-height: 200px;">
+                        ${data.servicos_frequentes.map(servico => `
+                            <div class="client-item">
+                                <div class="client-info">
+                                    <h4>${servico.tipo_servico__nome}</h4>
+                                    <p>${servico.total} serviços realizados</p>
+                                    <small style="color: var(--azul); font-weight: 600;">
+                                        Total: ${servico.valor_total ? servico.valor_total.toLocaleString('pt-AO') : 0} Kz
+                                    </small>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                ` : ''}
+            </div>
+        `;
+        
+        // Aba de Marcações
+        let marcacoesHtml = '';
+        if (data.marcacoes.length === 0) {
+            marcacoesHtml = `
+                <div class="empty-state">
+                    <i class="material-icons">event_note</i>
+                    <h3>Nenhuma marcação</h3>
+                    <p>Este cliente ainda não tem marcações registradas</p>
+                </div>
+            `;
+        } else {
+            marcacoesHtml = `<div class="client-list" style="max-height: 400px;">`;
+            data.marcacoes.forEach(marcacao => {
+                marcacoesHtml += `
+                    <div class="client-item" onclick="viewMarcacaoDetails(${marcacao.id})">
+                        <div class="client-info">
+                            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                                <h4>${marcacao.servico}</h4>
+                                <span class="badge badge-${marcacao.status}">${marcacao.status_display}</span>
+                            </div>
+                            <p>${marcacao.data} às ${marcacao.hora}</p>
+                            <div style="display: flex; gap: 1rem; margin-top: 0.5rem;">
+                                <small style="color: var(--azul);">
+                                    ${marcacao.valor.toLocaleString('pt-AO')} Kz
+                                </small>
+                                <small style="color: var(--cinza);">
+                                    ${marcacao.origem} → ${marcacao.destino}
+                                </small>
+                            </div>
+                            ${marcacao.observacoes_importantes ? `
+                            <div class="marcacao-alerta" style="margin-top: 0.5rem;">
+                                <i class="material-icons" style="font-size: 0.8rem; vertical-align: middle;">warning</i>
+                                ${marcacao.observacoes_importantes}
+                            </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+            marcacoesHtml += `</div>`;
+        }
+        document.getElementById('clienteMarcacoesList').innerHTML = marcacoesHtml;
+        
+        // Aba de Histórico
+        let historicoHtml = '';
+        if (data.historico.length === 0) {
+            historicoHtml = `
+                <div class="empty-state">
+                    <i class="material-icons">history</i>
+                    <h3>Nenhum registro no histórico</h3>
+                    <p>Adicione observações importantes sobre este cliente</p>
+                </div>
+            `;
+        } else {
+            historicoHtml = `<div class="historico-timeline">`;
+            data.historico.forEach(registro => {
+                historicoHtml += `
+                    <div class="historico-item ${registro.importante ? 'importante' : ''}">
+                        <div class="historico-tipo">${registro.tipo_display}</div>
+                        <div class="historico-titulo">${registro.titulo}</div>
+                        <div class="historico-descricao">${registro.descricao}</div>
+                        <div class="historico-data">
+                            <i class="material-icons" style="font-size: 0.8rem; vertical-align: middle;">schedule</i>
+                            ${registro.data} por ${registro.usuario}
+                        </div>
+                    </div>
+                `;
+            });
+            historicoHtml += `</div>`;
+        }
+        document.getElementById('clienteHistoricoList').innerHTML = historicoHtml;
+        
+    } catch (error) {
+        console.error('Erro ao carregar histórico do cliente:', error);
+        document.getElementById('clienteHistoricoInfo').innerHTML = `
+            <div class="empty-state">
+                <i class="material-icons">error</i>
+                <h3>Erro ao carregar histórico</h3>
+                <p>Tente novamente mais tarde</p>
+            </div>
+        `;
+    }
+}
+
+// Event listener para o formulário de novo histórico
+document.getElementById('novoHistoricoForm')?.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    if (!clienteHistoricoAtual) {
+        showToast('Cliente não selecionado!', 'error');
+        return;
+    }
+    
+    const formData = new FormData(this);
+    
+    try {
+        const response = await fetch(`/api/clientes/${clienteHistoricoAtual}/historico/add/`, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': getCookie('csrftoken')
+            },
+            body: formData
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            showToast('Registro adicionado ao histórico!');
+            
+            // Limpa o formulário
+            this.reset();
+            
+            // Recarrega o histórico
+            carregarHistoricoCliente(clienteHistoricoAtual);
+            
+            // Volta para a aba de histórico
+            switchTab('historico', 'historicoTab');
+        } else {
+            showToast(data.message || 'Erro ao adicionar registro!', 'error');
+        }
+    } catch (error) {
+        console.error('Erro ao adicionar histórico:', error);
+        showToast('Erro ao adicionar registro!', 'error');
+    }
+});
+
+// ========== RELATÓRIOS AVANÇADOS ==========
+document.getElementById('filtroRelatorioForm')?.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const params = new URLSearchParams();
+    
+    for (const [key, value] of formData.entries()) {
+        if (value) params.append(key, value);
+    }
+    
+    try {
+        const response = await fetch(`/api/relatorios/avancados/?${params}`);
+        const data = await response.json();
+        
+        if (!data.success) {
+            showToast('Erro ao gerar relatório!', 'error');
+            return;
+        }
+        
+        // Renderiza o relatório
+        let html = `
+            <div class="relatorio-card">
+                <h4>Estatísticas Gerais</h4>
+                <div class="relatorio-grid">
+                    <div class="relatorio-item">
+                        <div class="relatorio-label">Total de Marcações</div>
+                        <div class="relatorio-valor">${data.estatisticas.total_marcacoes}</div>
+                    </div>
+                    <div class="relatorio-item">
+                        <div class="relatorio-label">Marcações Concluídas</div>
+                        <div class="relatorio-valor">${data.estatisticas.marcacoes_concluidas}</div>
+                    </div>
+                    <div class="relatorio-item">
+                        <div class="relatorio-label">Taxa de Conclusão</div>
+                        <div class="relatorio-valor">${data.estatisticas.taxa_conclusao}%</div>
+                    </div>
+                    <div class="relatorio-item">
+                        <div class="relatorio-label">Faturamento Total</div>
+                        <div class="relatorio-valor">${data.estatisticas.faturamento_total.toLocaleString('pt-AO')} Kz</div>
+                    </div>
+                    <div class="relatorio-item">
+                        <div class="relatorio-label">Valor Médio</div>
+                        <div class="relatorio-valor">${data.estatisticas.valor_medio.toLocaleString('pt-AO')} Kz</div>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        // Dados agrupados
+        if (data.dados.length > 0) {
+            html += `
+                <div class="relatorio-card">
+                    <h4>Dados Agrupados por ${data.filtros.agrupar_por}</h4>
+                    <div class="client-list" style="max-height: 300px;">
+            `;
+            
+            data.dados.forEach(item => {
+                const chave = item[Object.keys(item)[0]] || 'Não especificado';
+                html += `
+                    <div class="client-item">
+                        <div class="client-info">
+                            <h4>${chave}</h4>
+                            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 0.5rem;">
+                                <div>
+                                    <small class="relatorio-label">Total</small>
+                                    <div>${item.total}</div>
+                                </div>
+                                <div>
+                                    <small class="relatorio-label">Concluídas</small>
+                                    <div>${item.concluidas}</div>
+                                </div>
+                                <div>
+                                    <small class="relatorio-label">Valor Total</small>
+                                    <div>${item.valor_total ? item.valor_total.toLocaleString('pt-AO') : 0} Kz</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += `</div></div>`;
+        }
+        
+        // Top funcionários
+        if (data.top_funcionarios.length > 0) {
+            html += `
+                <div class="relatorio-card">
+                    <h4>Top 5 Funcionários Mais Ativos</h4>
+                    <div class="client-list" style="max-height: 250px;">
+            `;
+            
+            data.top_funcionarios.forEach((func, index) => {
+                html += `
+                    <div class="client-item">
+                        <div class="client-info">
+                            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                                <span style="background: var(--azul); color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem;">
+                                    ${index + 1}
+                                </span>
+                                <h4>${func.funcionario__nome}</h4>
+                            </div>
+                            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 0.5rem;">
+                                <div>
+                                    <small class="relatorio-label">Total</small>
+                                    <div>${func.total}</div>
+                                </div>
+                                <div>
+                                    <small class="relatorio-label">Concluídas</small>
+                                    <div>${func.concluidas}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += `</div></div>`;
+        }
+        
+        // Top serviços
+        if (data.top_servicos.length > 0) {
+            html += `
+                <div class="relatorio-card">
+                    <h4>Top 5 Serviços Mais Solicitados</h4>
+                    <div class="client-list" style="max-height: 250px;">
+            `;
+            
+            data.top_servicos.forEach((servico, index) => {
+                html += `
+                    <div class="client-item">
+                        <div class="client-info">
+                            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                                <span style="background: var(--azul); color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem;">
+                                    ${index + 1}
+                                </span>
+                                <h4>${servico.tipo_servico__nome}</h4>
+                            </div>
+                            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 0.5rem;">
+                                <div>
+                                    <small class="relatorio-label">Quantidade</small>
+                                    <div>${servico.total}</div>
+                                </div>
+                                <div>
+                                    <small class="relatorio-label">Valor Total</small>
+                                    <div>${servico.valor_total ? servico.valor_total.toLocaleString('pt-AO') : 0} Kz</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += `</div></div>`;
+        }
+        
+        // Top clientes
+        if (data.top_clientes.length > 0) {
+            html += `
+                <div class="relatorio-card">
+                    <h4>Top 5 Clientes Mais Frequentes</h4>
+                    <div class="client-list" style="max-height: 250px;">
+            `;
+            
+            data.top_clientes.forEach((cliente, index) => {
+                html += `
+                    <div class="client-item">
+                        <div class="client-info">
+                            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                                <span style="background: var(--azul); color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem;">
+                                    ${index + 1}
+                                </span>
+                                <h4>${cliente.cliente__nome}</h4>
+                            </div>
+                            <p style="color: var(--cinza); font-size: 0.85rem;">${cliente.cliente__telefone}</p>
+                            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 0.5rem;">
+                                <div>
+                                    <small class="relatorio-label">Total de Marcações</small>
+                                    <div>${cliente.total}</div>
+                                </div>
+                                <div>
+                                    <small class="relatorio-label">Última Marcação</small>
+                                    <div>${new Date(cliente.ultima_marcacao).toLocaleDateString('pt-BR')}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += `</div></div>`;
+        }
+        
+        document.getElementById('relatorioResultado').innerHTML = html;
+        
+    } catch (error) {
+        console.error('Erro ao gerar relatório:', error);
+        showToast('Erro ao gerar relatório!', 'error');
+    }
+});
+
+function limparFiltros() {
+    document.getElementById('filtroRelatorioForm').reset();
+    document.getElementById('relatorioResultado').innerHTML = `
+        <div class="empty-state">
+            <i class="material-icons">analytics</i>
+            <h3>Nenhum relatório gerado</h3>
+            <p>Configure os filtros e clique em "Gerar Relatório"</p>
+        </div>
+    `;
+}
+
+// ========== CONFIGURAÇÕES DE NOTIFICAÇÃO ==========
+async function carregarConfiguracoesNotificacao() {
+    const container = document.getElementById('configNotificacoesList');
+    container.innerHTML = '<div class="spinner"></div>';
+    
+    try {
+        const response = await fetch('/api/configuracoes/notificacoes/');
+        const data = await response.json();
+        
+        container.innerHTML = '';
+        
+        if (!data.configuracoes || data.configuracoes.length === 0) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <i class="material-icons">notifications_off</i>
+                    <h3>Nenhuma configuração</h3>
+                    <p>Configure as notificações do sistema</p>
+                </div>
+            `;
+            return;
+        }
+        
+        let html = '<div class="client-list">';
+        
+        data.configuracoes.forEach(config => {
+            html += `
+                <div class="client-item">
+                    <div class="client-info">
+                        <h4>${config.tipo_display}</h4>
+                        <p>Horas de antecedência: ${config.horas_antecedencia}h</p>
+                        <div style="display: flex; gap: 1rem; margin-top: 0.5rem;">
+                            <small style="color: ${config.ativo ? '#4caf50' : '#f44336'}; font-weight: 600;">
+                                <i class="material-icons" style="font-size: 0.8rem;">circle</i>
+                                ${config.ativo ? 'Ativo' : 'Inativo'}
+                            </small>
+                            <small style="color: ${config.enviar_email ? '#4caf50' : '#757575'};">
+                                <i class="material-icons" style="font-size: 0.8rem;">email</i>
+                                Email
+                            </small>
+                            <small style="color: ${config.enviar_sms ? '#4caf50' : '#757575'};">
+                                <i class="material-icons" style="font-size: 0.8rem;">sms</i>
+                                SMS
+                            </small>
+                        </div>
+                    </div>
+                    <button class="action-btn" onclick="editarConfigNotificacao('${config.tipo}')" title="Editar">
+                        <i class="material-icons">settings</i>
+                    </button>
+                </div>
+            `;
+        });
+        
+        html += '</div>';
+        container.innerHTML = html;
+        
+    } catch (error) {
+        console.error('Erro ao carregar configurações:', error);
+        container.innerHTML = `
+            <div class="empty-state">
+                <i class="material-icons">error</i>
+                <h3>Erro ao carregar configurações</h3>
+                <p>Tente novamente mais tarde</p>
+            </div>
+        `;
+    }
+}
+
+function editarConfigNotificacao(tipo) {
+    const configNome = {
+        'confirmacao': 'Confirmação de marcação',
+        'lembrete_24h': 'Lembrete 24h antes',
+        'lembrete_1h': 'Lembrete 1h antes',
+        'status_change': 'Mudança de status',
+        'novo_cliente': 'Novo cliente',
+        'atribuicao': 'Atribuição a funcionário',
+    }[tipo] || tipo;
+    
+    // Aqui você pode implementar um modal para editar a configuração específica
+    showToast(`Editar configuração: ${configNome}`, 'info');
+}
+
+// ========== VERIFICAR DISPONIBILIDADE ==========
+document.getElementById('disponibilidadeForm')?.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const funcionarioId = document.getElementById('disponibilidadeFuncionario').value;
+    const data = document.getElementById('disponibilidadeData').value;
+    const hora = document.getElementById('disponibilidadeHora').value;
+    const duracao = document.getElementById('disponibilidadeDuracao').value;
+    
+    try {
+        const response = await fetch(`/api/disponibilidade/verificar/?funcionario_id=${funcionarioId}&data=${data}&hora=${hora}&duracao=${duracao}`);
+        const data = await response.json();
+        
+        const resultadoDiv = document.getElementById('disponibilidadeResultado');
+        const alertDiv = document.getElementById('disponibilidadeAlert');
+        
+        resultadoDiv.style.display = 'block';
+        
+        if (data.disponivel) {
+            alertDiv.style.background = 'rgba(76, 175, 80, 0.1)';
+            alertDiv.style.border = '1px solid #4caf50';
+            alertDiv.style.color = '#2e7d32';
+            alertDiv.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                    <i class="material-icons" style="color: #4caf50;">check_circle</i>
+                    <div>
+                        <h4 style="margin: 0 0 0.25rem 0;">Funcionário Disponível!</h4>
+                        <p style="margin: 0;">${data.funcionario} está disponível neste horário.</p>
+                        <p style="margin: 0.5rem 0 0 0; font-size: 0.9rem;">
+                            <i class="material-icons" style="font-size: 0.8rem; vertical-align: middle;">schedule</i>
+                            Horário de trabalho: ${data.horario_trabalho}
+                        </p>
+                    </div>
+                </div>
+            `;
+        } else {
+            alertDiv.style.background = 'rgba(244, 67, 54, 0.1)';
+            alertDiv.style.border = '1px solid #f44336';
+            alertDiv.style.color = '#c62828';
+            alertDiv.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                    <i class="material-icons" style="color: #f44336;">error</i>
+                    <div>
+                        <h4 style="margin: 0 0 0.25rem 0;">Funcionário Indisponível</h4>
+                        <p style="margin: 0;">${data.motivo}</p>
+                    </div>
+                </div>
+            `;
+        }
+        
+    } catch (error) {
+        console.error('Erro ao verificar disponibilidade:', error);
+        showToast('Erro ao verificar disponibilidade!', 'error');
+    }
+});
+
+// ========== ENVIAR LEMBRETE ==========
+let lembreteMarcacaoId = null;
+
+async function prepararEnvioLembrete(marcacaoId) {
+    lembreteMarcacaoId = marcacaoId;
+    
+    try {
+        const response = await fetch(`/api/marcacoes/${marcacaoId}/`);
+        const data = await response.json();
+        
+        document.getElementById('lembreteMarcacaoInfo').innerHTML = `
+            <div style="background: var(--azul-claro); padding: 1.5rem; border-radius: 8px;">
+                <h4 style="color: var(--azul); margin-bottom: 1rem;">Detalhes da Marcação</h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                    <div>
+                        <strong style="color: var(--azul); display: block;">Código</strong>
+                        <span>${data.marcacao.codigo}</span>
+                    </div>
+                    <div>
+                        <strong style="color: var(--azul); display: block;">Cliente</strong>
+                        <span>${data.marcacao.cliente_nome}</span>
+                    </div>
+                    <div>
+                        <strong style="color: var(--azul); display: block;">Data/Hora</strong>
+                        <span>${data.marcacao.data} às ${data.marcacao.hora}</span>
+                    </div>
+                    <div>
+                        <strong style="color: var(--azul); display: block;">Serviço</strong>
+                        <span>${data.marcacao.servico_nome}</span>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+    } catch (error) {
+        console.error('Erro ao carregar marcação:', error);
+        document.getElementById('lembreteMarcacaoInfo').innerHTML = `
+            <div class="empty-state">
+                <i class="material-icons">error</i>
+                <p>Erro ao carregar informações da marcação</p>
+            </div>
+        `;
+    }
+}
+
+document.getElementById('lembreteForm')?.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    if (!lembreteMarcacaoId) {
+        showToast('Nenhuma marcação selecionada!', 'error');
+        return;
+    }
+    
+    const formData = new FormData(this);
+    
+    try {
+        const response = await fetch(`/api/marcacoes/${lembreteMarcacaoId}/enviar-lembrete/`, {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': getCookie('csrftoken')
+            },
+            body: formData
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            showToast('Lembrete enviado com sucesso!');
+            closeModal('enviarLembreteModal');
+        } else {
+            showToast(data.message || 'Erro ao enviar lembrete!', 'error');
+        }
+    } catch (error) {
+        console.error('Erro ao enviar lembrete:', error);
+        showToast('Erro ao enviar lembrete!', 'error');
+    }
+});
+
+// ========== INICIALIZAÇÃO ==========
+document.addEventListener('DOMContentLoaded', function() {
+    // Carrega dados iniciais quando os modais são abertos
+    const modalEventListeners = {
+        'funcionariosModal': carregarFuncionarios,
+        'painelDiarioModal': carregarPainelDiario,
+        'painelSemanalModal': carregarPainelSemanal,
+        'configNotificacoesModal': carregarConfiguracoesNotificacao,
+    };
+    
+    // Configura listeners para quando os modais são abertos
+    Object.entries(modalEventListeners).forEach(([modalId, callback]) => {
+        const modal = document.getElementById(modalId);
+        if (modal) {
+            modal.addEventListener('shown', callback);
+        }
+    });
+    
+    // Configura data atual nos formulários
+    const hoje = new Date().toISOString().split('T')[0];
+    const dateInputs = ['disponibilidadeData', 'marcacaoDate'];
+    dateInputs.forEach(id => {
+        const input = document.getElementById(id);
+        if (input) {
+            input.value = hoje;
+            input.min = hoje;
+        }
+    });
+    
+    // Carrega funcionários para dropdowns
+    carregarFuncionariosParaDropdown();
+});
+
+async function carregarFuncionariosParaDropdown() {
+    try {
+        const response = await fetch('/api/funcionarios/');
+        const data = await response.json();
+        
+        const selects = [
+            'disponibilidadeFuncionario',
+            'funcionarioSelect' // Adicione este ID ao seu formulário de marcação
+        ];
+        
+        selects.forEach(selectId => {
+            const select = document.getElementById(selectId);
+            if (select) {
+                select.innerHTML = '<option value="">Selecione um funcionário</option>';
+                if (data.funcionarios) {
+                    data.funcionarios.forEach(funcionario => {
+                        if (funcionario.disponivel && funcionario.status === 'ativo') {
+                            const option = document.createElement('option');
+                            option.value = funcionario.id;
+                            option.textContent = `${funcionario.nome} - ${funcionario.especialidade || 'Sem especialidade'}`;
+                            select.appendChild(option);
+                        }
+                    });
+                }
+            }
+        });
+    } catch (error) {
+        console.error('Erro ao carregar funcionários:', error);
+    }
+}
         // Initialize
         document.addEventListener('DOMContentLoaded', function() {
             // Set today's date in form

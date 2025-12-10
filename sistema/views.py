@@ -1056,3 +1056,741 @@ def api_estatisticas_graficos(request):
         'tipos_cliente': list(tipos_cliente),
         'top_servicos': list(top_servicos)
     })
+
+
+
+# ========== FUNCIONÁRIOS ==========
+@login_required
+def funcionarios_list(request):
+    """Retorna lista de funcionários em JSON"""
+    funcionarios = Funcionario.objects.all().select_related('user')
+    
+    funcionarios_data = []
+    for funcionario in funcionarios:
+        funcionarios_data.append({
+            'id': funcionario.id,
+            'codigo': funcionario.codigo,
+            'nome': funcionario.nome,
+            'telefone': funcionario.telefone,
+            'email': funcionario.email,
+            'especialidade': funcionario.especialidade,
+            'disponivel': funcionario.disponivel,
+            'status': funcionario.status,
+            'status_display': funcionario.get_status_display(),
+            'cor_agenda': funcionario.cor_agenda,
+            'horario_inicio': funcionario.horario_trabalho_inicio.strftime('%H:%M'),
+            'horario_fim': funcionario.horario_trabalho_fim.strftime('%H:%M'),
+            'marcacoes_hoje': funcionario.marcacoes.filter(
+                data_marcacao=timezone.now().date(),
+                status__in=['pendente', 'confirmado', 'em_andamento']
+            ).count(),
+        })
+    
+    return JsonResponse({'funcionarios': funcionarios_data})
+
+@login_required
+@require_POST
+def funcionario_create(request):
+    """Cria novo funcionário via AJAX"""
+    form = FuncionarioForm(request.POST)
+    if form.is_valid():
+        funcionario = form.save(commit=False)
+        
+        # Se foi selecionado um usuário, vincula
+        usuario = form.cleaned_data.get('usuario')
+        if usuario:
+            funcionario.user = usuario
+        
+        funcionario.save()
+        
+        # Cria notificação
+        notificacao = NotificacaoSistema.objects.create(
+            usuario=request.user,
+            tipo='success',
+            titulo='Novo funcionário cadastrado',
+            mensagem=f'Funcionário {funcionario.nome} foi cadastrado com sucesso.',
+        )
+        
+        return JsonResponse({
+            'success': True,
+            'message': 'Funcionário cadastrado com sucesso!',
+            'funcionario': {
+                'id': funcionario.id,
+                'nome': funcionario.nome,
+                'codigo': funcionario.codigo,
+            }
+        })
+    else:
+        return JsonResponse({
+            'success': False,
+            'errors': form.errors
+        }, status=400)
+
+@login_required
+def funcionario_detail(request, pk):
+    """Retorna detalhes do funcionário em JSON"""
+    funcionario = get_object_or_404(Funcionario, pk=pk)
+    
+    # Marcações do funcionário para hoje
+    hoje = timezone.now().date()
+    marcacoes_hoje = funcionario.marcacoes.filter(
+        data_marcacao=hoje
+    ).select_related('cliente', 'tipo_servico').order_by('hora_marcacao')
+    
+    marcacoes_data = []
+    for marcacao in marcacoes_hoje:
+        marcacoes_data.append({
+            'id': marcacao.id,
+            'codigo': marcacao.codigo,
+            'cliente': marcacao.cliente.nome,
+            'cliente_telefone': marcacao.cliente.telefone,
+            'hora': marcacao.hora_marcacao.strftime('%H:%M'),
+            'hora_fim': marcacao.hora_fim_estimada.strftime('%H:%M') if marcacao.hora_fim_estimada else '',
+            'servico': marcacao.tipo_servico.nome if marcacao.tipo_servico else '',
+            'status': marcacao.status,
+            'status_display': marcacao.get_status_display(),
+            'prioridade': marcacao.prioridade,
+            'origem': marcacao.origem,
+            'destino': marcacao.destino,
+            'observacoes_importantes': marcacao.observacoes_importantes,
+        })
+    
+    # Estatísticas do funcionário
+    estatisticas = {
+        'total_marcacoes': funcionario.marcacoes.count(),
+        'marcacoes_mes': funcionario.marcacoes.filter(
+            data_criacao__month=timezone.now().month,
+            data_criacao__year=timezone.now().year
+        ).count(),
+        'marcacoes_concluidas': funcionario.marcacoes.filter(status='concluido').count(),
+        'taxa_conclusao': 0,
+    }
+    
+    if funcionario.marcacoes.count() > 0:
+        estatisticas['taxa_conclusao'] = round(
+            (funcionario.marcacoes.filter(status='concluido').count() / funcionario.marcacoes.count()) * 100, 1
+        )
+    
+    return JsonResponse({
+        'funcionario': {
+            'id': funcionario.id,
+            'codigo': funcionario.codigo,
+            'nome': funcionario.nome,
+            'telefone': funcionario.telefone,
+            'email': funcionario.email,
+            'especialidade': funcionario.especialidade,
+            'cor_agenda': funcionario.cor_agenda,
+            'disponivel': funcionario.disponivel,
+            'status': funcionario.status,
+            'status_display': funcionario.get_status_display(),
+            'horario_inicio': funcionario.horario_trabalho_inicio.strftime('%H:%M'),
+            'horario_fim': funcionario.horario_trabalho_fim.strftime('%H:%M'),
+            'data_admissao': funcionario.data_admissao.strftime('%d/%m/%Y'),
+            'observacoes': funcionario.observacoes,
+        },
+        'marcacoes_hoje': marcacoes_data,
+        'estatisticas': estatisticas,
+    })
+
+# ========== PAINEL DIÁRIO E SEMANAL ==========
+@login_required
+def painel_diario(request):
+    """Painel diário com todas as marcações do dia"""
+    data = request.GET.get('data', timezone.now().date().strftime('%Y-%m-%d'))
+    
+    try:
+        data_obj = datetime.strptime(data, '%Y-%m-%d').date()
+    except:
+        data_obj = timezone.now().date()
+    
+    # Marcações do dia agrupadas por funcionário
+    funcionarios = Funcionario.objects.filter(disponivel=True)
+    
+    painel_data = []
+    for funcionario in funcionarios:
+        marcacoes = funcionario.marcacoes.filter(
+            data_marcacao=data_obj
+        ).select_related('cliente', 'tipo_servico').order_by('hora_marcacao')
+        
+        marcacoes_data = []
+        for marcacao in marcacoes:
+            marcacoes_data.append({
+                'id': marcacao.id,
+                'codigo': marcacao.codigo,
+                'cliente': marcacao.cliente.nome,
+                'cliente_telefone': marcacao.cliente.telefone,
+                'hora_inicio': marcacao.hora_marcacao.strftime('%H:%M'),
+                'hora_fim': marcacao.hora_fim_estimada.strftime('%H:%M') if marcacao.hora_fim_estimada else '',
+                'servico': marcacao.tipo_servico.nome if marcacao.tipo_servico else '',
+                'status': marcacao.status,
+                'status_display': marcacao.get_status_display(),
+                'prioridade': marcacao.prioridade,
+                'prioridade_display': marcacao.get_prioridade_display(),
+                'origem': marcacao.origem,
+                'destino': marcacao.destino,
+                'observacoes_importantes': marcacao.observacoes_importantes,
+                'observacoes': marcacao.observacoes,
+                'badge_class': f'badge-{marcacao.status}',
+                'prioridade_class': f'prioridade-{marcacao.prioridade}',
+            })
+        
+        painel_data.append({
+            'funcionario': {
+                'id': funcionario.id,
+                'nome': funcionario.nome,
+                'codigo': funcionario.codigo,
+                'cor': funcionario.cor_agenda,
+            },
+            'marcacoes': marcacoes_data,
+            'total': len(marcacoes_data),
+        })
+    
+    return JsonResponse({
+        'data': data_obj.strftime('%d/%m/%Y'),
+        'data_iso': data_obj.strftime('%Y-%m-%d'),
+        'dia_semana': data_obj.strftime('%A'),
+        'painel': painel_data,
+    })
+
+@login_required
+def painel_semanal(request):
+    """Painel semanal com marcações da semana"""
+    data_inicio_str = request.GET.get('data_inicio', '')
+    
+    if data_inicio_str:
+        try:
+            data_inicio = datetime.strptime(data_inicio_str, '%Y-%m-%d').date()
+        except:
+            data_inicio = timezone.now().date() - timedelta(days=timezone.now().weekday())
+    else:
+        data_inicio = timezone.now().date() - timedelta(days=timezone.now().weekday())
+    
+    data_fim = data_inicio + timedelta(days=6)
+    
+    # Marcações da semana
+    marcacoes = Marcacao.objects.filter(
+        data_marcacao__range=[data_inicio, data_fim],
+        status__in=['pendente', 'confirmado', 'em_andamento']
+    ).select_related('cliente', 'tipo_servico', 'funcionario').order_by('data_marcacao', 'hora_marcacao')
+    
+    # Agrupar por dia
+    dias_semana = []
+    for i in range(7):
+        dia_data = data_inicio + timedelta(days=i)
+        
+        marcacoes_dia = marcacoes.filter(data_marcacao=dia_data)
+        
+        dias_semana.append({
+            'data': dia_data.strftime('%d/%m/%Y'),
+            'data_iso': dia_data.strftime('%Y-%m-%d'),
+            'dia_semana': dia_data.strftime('%A'),
+            'marcacoes': [
+                {
+                    'id': m.id,
+                    'codigo': m.codigo,
+                    'cliente': m.cliente.nome,
+                    'funcionario': m.funcionario.nome if m.funcionario else 'Não atribuído',
+                    'funcionario_cor': m.funcionario.cor_agenda if m.funcionario else '#6c757d',
+                    'hora': m.hora_marcacao.strftime('%H:%M'),
+                    'servico': m.tipo_servico.nome if m.tipo_servico else '',
+                    'status': m.status,
+                    'prioridade': m.prioridade,
+                    'origem': m.origem,
+                    'destino': m.destino,
+                }
+                for m in marcacoes_dia
+            ],
+            'total': marcacoes_dia.count(),
+        })
+    
+    return JsonResponse({
+        'semana_inicio': data_inicio.strftime('%d/%m/%Y'),
+        'semana_fim': data_fim.strftime('%d/%m/%Y'),
+        'dias': dias_semana,
+        'total_semana': marcacoes.count(),
+    })
+
+# ========== HISTÓRICO DE CLIENTE ==========
+@login_required
+def historico_cliente(request, cliente_id):
+    """Retorna histórico completo do cliente"""
+    cliente = get_object_or_404(Cliente, pk=cliente_id)
+    
+    # Histórico de marcações
+    marcacoes = cliente.marcacoes.all().select_related('tipo_servico', 'funcionario').order_by('-data_marcacao')
+    
+    # Histórico registrado manualmente
+    historico_manual = HistoricoCliente.objects.filter(cliente=cliente).order_by('-data_criacao')
+    
+    # Estatísticas do cliente
+    total_marcacoes = marcacoes.count()
+    marcacoes_concluidas = marcacoes.filter(status='concluido').count()
+    valor_total = marcacoes.filter(status='concluido').aggregate(Sum('valor'))['valor__sum'] or 0
+    
+    # Serviços mais frequentes
+    servicos_frequentes = marcacoes.values('tipo_servico__nome').annotate(
+        total=Count('id'),
+        valor_total=Sum('valor')
+    ).order_by('-total')[:5]
+    
+    marcacoes_data = []
+    for marcacao in marcacoes[:20]:  # Limita a 20 registros
+        marcacoes_data.append({
+            'id': marcacao.id,
+            'codigo': marcacao.codigo,
+            'data': marcacao.data_marcacao.strftime('%d/%m/%Y'),
+            'hora': marcacao.hora_marcacao.strftime('%H:%M'),
+            'servico': marcacao.tipo_servico.nome if marcacao.tipo_servico else '',
+            'funcionario': marcacao.funcionario.nome if marcacao.funcionario else '',
+            'status': marcacao.status,
+            'status_display': marcacao.get_status_display(),
+            'valor': float(marcacao.valor),
+            'origem': marcacao.origem,
+            'destino': marcacao.destino,
+            'observacoes_importantes': marcacao.observacoes_importantes,
+            'observacoes': marcacao.observacoes,
+        })
+    
+    historico_data = []
+    for hist in historico_manual:
+        historico_data.append({
+            'tipo': hist.tipo,
+            'tipo_display': hist.get_tipo_display(),
+            'titulo': hist.titulo,
+            'descricao': hist.descricao,
+            'importante': hist.importante,
+            'data': hist.data_criacao.strftime('%d/%m/%Y %H:%M'),
+            'usuario': hist.usuario.username if hist.usuario else 'Sistema',
+        })
+    
+    return JsonResponse({
+        'cliente': {
+            'id': cliente.id,
+            'nome': cliente.nome,
+            'telefone': cliente.telefone,
+            'email': cliente.email,
+            'tipo': cliente.get_tipo_display(),
+            'codigo': cliente.codigo,
+        },
+        'estatisticas': {
+            'total_marcacoes': total_marcacoes,
+            'marcacoes_concluidas': marcacoes_concluidas,
+            'taxa_conclusao': round((marcacoes_concluidas / total_marcacoes * 100), 1) if total_marcacoes > 0 else 0,
+            'valor_total': float(valor_total),
+            'valor_medio': float(valor_total / marcacoes_concluidas) if marcacoes_concluidas > 0 else 0,
+        },
+        'servicos_frequentes': list(servicos_frequentes),
+        'marcacoes': marcacoes_data,
+        'historico': historico_data,
+    })
+
+@login_required
+@require_POST
+def historico_cliente_add(request, cliente_id):
+    """Adiciona registro ao histórico do cliente"""
+    cliente = get_object_or_404(Cliente, pk=cliente_id)
+    
+    tipo = request.POST.get('tipo')
+    titulo = request.POST.get('titulo')
+    descricao = request.POST.get('descricao')
+    importante = request.POST.get('importante') == 'true'
+    
+    if not titulo or not descricao:
+        return JsonResponse({
+            'success': False,
+            'message': 'Título e descrição são obrigatórios!'
+        }, status=400)
+    
+    historico = HistoricoCliente.objects.create(
+        cliente=cliente,
+        tipo=tipo,
+        titulo=titulo,
+        descricao=descricao,
+        importante=importante,
+        usuario=request.user,
+    )
+    
+    return JsonResponse({
+        'success': True,
+        'message': 'Registro adicionado ao histórico!',
+        'registro': {
+            'id': historico.id,
+            'tipo': historico.tipo,
+            'tipo_display': historico.get_tipo_display(),
+            'titulo': historico.titulo,
+            'descricao': historico.descricao,
+            'importante': historico.importante,
+            'data': historico.data_criacao.strftime('%d/%m/%Y %H:%M'),
+        }
+    })
+
+# ========== RELATÓRIOS AVANÇADOS ==========
+@login_required
+def relatorios_avancados(request):
+    """Relatórios avançados com filtros"""
+    form = FiltroRelatorioForm(request.GET)
+    
+    if form.is_valid():
+        data_inicio = form.cleaned_data.get('data_inicio')
+        data_fim = form.cleaned_data.get('data_fim')
+        funcionario_id = form.cleaned_data.get('funcionario')
+        tipo_servico_id = form.cleaned_data.get('tipo_servico')
+        status = form.cleaned_data.get('status')
+        agrupar_por = form.cleaned_data.get('agrupar_por', 'dia')
+        
+        # Filtro base
+        marcacoes = Marcacao.objects.all().select_related(
+            'cliente', 'tipo_servico', 'funcionario'
+        )
+        
+        if data_inicio:
+            marcacoes = marcacoes.filter(data_marcacao__gte=data_inicio)
+        if data_fim:
+            marcacoes = marcacoes.filter(data_marcacao__lte=data_fim)
+        if funcionario_id:
+            marcacoes = marcacoes.filter(funcionario_id=funcionario_id)
+        if tipo_servico_id:
+            marcacoes = marcacoes.filter(tipo_servico_id=tipo_servico_id)
+        if status:
+            marcacoes = marcacoes.filter(status=status)
+        
+        # Dados para relatórios
+        dados = {}
+        
+        if agrupar_por == 'dia':
+            dados = marcacoes.values('data_marcacao').annotate(
+                total=Count('id'),
+                valor_total=Sum('valor'),
+                concluidas=Count('id', filter=models.Q(status='concluido'))
+            ).order_by('data_marcacao')
+            
+        elif agrupar_por == 'funcionario':
+            dados = marcacoes.values('funcionario__nome').annotate(
+                total=Count('id'),
+                valor_total=Sum('valor'),
+                concluidas=Count('id', filter=models.Q(status='concluido'))
+            ).order_by('-total')
+            
+        elif agrupar_por == 'servico':
+            dados = marcacoes.values('tipo_servico__nome').annotate(
+                total=Count('id'),
+                valor_total=Sum('valor'),
+                concluidas=Count('id', filter=models.Q(status='concluido'))
+            ).order_by('-total')
+            
+        elif agrupar_por == 'cliente':
+            dados = marcacoes.values('cliente__nome').annotate(
+                total=Count('id'),
+                valor_total=Sum('valor'),
+                concluidas=Count('id', filter=models.Q(status='concluido'))
+            ).order_by('-total').filter(total__gt=1)  # Só clientes com mais de 1 marcação
+            
+        elif agrupar_por == 'semana':
+            # Agrupa por semana
+            from django.db.models.functions import TruncWeek
+            dados = marcacoes.annotate(
+                semana=TruncWeek('data_marcacao')
+            ).values('semana').annotate(
+                total=Count('id'),
+                valor_total=Sum('valor'),
+                concluidas=Count('id', filter=models.Q(status='concluido'))
+            ).order_by('semana')
+        
+        # Estatísticas gerais
+        estatisticas = {
+            'total_marcacoes': marcacoes.count(),
+            'marcacoes_concluidas': marcacoes.filter(status='concluido').count(),
+            'faturamento_total': marcacoes.filter(status='concluido').aggregate(Sum('valor'))['valor__sum'] or 0,
+            'taxa_conclusao': 0,
+            'valor_medio': 0,
+        }
+        
+        if marcacoes.count() > 0:
+            estatisticas['taxa_conclusao'] = round(
+                (marcacoes.filter(status='concluido').count() / marcacoes.count()) * 100, 1
+            )
+        
+        concluidas = marcacoes.filter(status='concluido')
+        if concluidas.count() > 0:
+            estatisticas['valor_medio'] = round(
+                concluidas.aggregate(Sum('valor'))['valor__sum'] / concluidas.count(), 2
+            )
+        
+        # Top 5 funcionários mais ativos
+        top_funcionarios = marcacoes.values('funcionario__nome').annotate(
+            total=Count('id'),
+            concluidas=Count('id', filter=models.Q(status='concluido'))
+        ).order_by('-total')[:5]
+        
+        # Top 5 serviços mais solicitados
+        top_servicos = marcacoes.values('tipo_servico__nome').annotate(
+            total=Count('id'),
+            valor_total=Sum('valor')
+        ).order_by('-total')[:5]
+        
+        # Top 5 clientes mais frequentes
+        top_clientes = marcacoes.values('cliente__nome', 'cliente__telefone').annotate(
+            total=Count('id'),
+            ultima_marcacao=Max('data_marcacao')
+        ).order_by('-total')[:5]
+        
+        return JsonResponse({
+            'success': True,
+            'filtros': {
+                'data_inicio': data_inicio.strftime('%d/%m/%Y') if data_inicio else '',
+                'data_fim': data_fim.strftime('%d/%m/%Y') if data_fim else '',
+                'agrupar_por': agrupar_por,
+            },
+            'dados': list(dados),
+            'estatisticas': estatisticas,
+            'top_funcionarios': list(top_funcionarios),
+            'top_servicos': list(top_servicos),
+            'top_clientes': list(top_clientes),
+        })
+    
+    return JsonResponse({
+        'success': False,
+        'errors': form.errors
+    }, status=400)
+
+# ========== CONFIGURAÇÕES DE NOTIFICAÇÃO ==========
+@login_required
+def configurar_notificacoes(request):
+    """API para configurar notificações"""
+    if request.method == 'POST':
+        tipo = request.POST.get('tipo')
+        ativo = request.POST.get('ativo') == 'true'
+        enviar_email = request.POST.get('enviar_email') == 'true'
+        enviar_sms = request.POST.get('enviar_sms') == 'true'
+        horas_antecedencia = request.POST.get('horas_antecedencia', 24)
+        
+        try:
+            horas_antecedencia = int(horas_antecedencia)
+        except:
+            horas_antecedencia = 24
+        
+        config, created = ConfiguracaoNotificacao.objects.get_or_create(tipo=tipo)
+        config.ativo = ativo
+        config.enviar_email = enviar_email
+        config.enviar_sms = enviar_sms
+        config.horas_antecedencia = horas_antecedencia
+        config.save()
+        
+        return JsonResponse({
+            'success': True,
+            'message': 'Configuração atualizada!',
+            'config': {
+                'tipo': config.tipo,
+                'tipo_display': config.get_tipo_display(),
+                'ativo': config.ativo,
+                'enviar_email': config.enviar_email,
+                'enviar_sms': config.enviar_sms,
+                'horas_antecedencia': config.horas_antecedencia,
+            }
+        })
+    
+    # GET: Retorna todas as configurações
+    configs = ConfiguracaoNotificacao.objects.all()
+    configs_data = []
+    
+    for config in configs:
+        configs_data.append({
+            'tipo': config.tipo,
+            'tipo_display': config.get_tipo_display(),
+            'ativo': config.ativo,
+            'enviar_email': config.enviar_email,
+            'enviar_sms': config.enviar_sms,
+            'horas_antecedencia': config.horas_antecedencia,
+        })
+    
+    return JsonResponse({'configuracoes': configs_data})
+
+# ========== VERIFICAR DISPONIBILIDADE ==========
+@login_required
+def verificar_disponibilidade(request):
+    """Verifica disponibilidade de funcionário em um horário"""
+    funcionario_id = request.GET.get('funcionario_id')
+    data = request.GET.get('data')
+    hora = request.GET.get('hora')
+    duracao = request.GET.get('duracao', 1)
+    
+    try:
+        funcionario = Funcionario.objects.get(id=funcionario_id)
+        data_obj = datetime.strptime(data, '%Y-%m-%d').date()
+        hora_obj = datetime.strptime(hora, '%H:%M').time()
+        duracao = int(duracao)
+    except:
+        return JsonResponse({
+            'success': False,
+            'message': 'Dados inválidos!'
+        }, status=400)
+    
+    # Verifica se funcionário está disponível
+    if not funcionario.disponivel or funcionario.status != 'ativo':
+        return JsonResponse({
+            'disponivel': False,
+            'motivo': f'Funcionário {funcionario.nome} não está disponível.'
+        })
+    
+    # Verifica se está dentro do horário de trabalho
+    hora_inicio_trabalho = datetime.combine(data_obj, funcionario.horario_trabalho_inicio)
+    hora_fim_trabalho = datetime.combine(data_obj, funcionario.horario_trabalho_fim)
+    hora_marcacao = datetime.combine(data_obj, hora_obj)
+    hora_fim_marcacao = hora_marcacao + timedelta(hours=duracao)
+    
+    if hora_marcacao < hora_inicio_trabalho or hora_fim_marcacao > hora_fim_trabalho:
+        return JsonResponse({
+            'disponivel': False,
+            'motivo': f'Horário fora do período de trabalho ({funcionario.horario_trabalho_inicio.strftime("%H:%M")} - {funcionario.horario_trabalho_fim.strftime("%H:%M")})'
+        })
+    
+    # Verifica conflitos com outras marcações
+    conflitos = Marcacao.objects.filter(
+        funcionario=funcionario,
+        data_marcacao=data_obj,
+        status__in=['pendente', 'confirmado', 'em_andamento']
+    )
+    
+    for marcacao in conflitos:
+        hora_inicio_existente = datetime.combine(data_obj, marcacao.hora_marcacao)
+        hora_fim_existente = datetime.combine(data_obj, marcacao.hora_fim_estimada) if marcacao.hora_fim_estimada else hora_inicio_existente + timedelta(hours=1)
+        
+        # Verifica se há sobreposição
+        if (hora_marcacao < hora_fim_existente and hora_fim_marcacao > hora_inicio_existente):
+            return JsonResponse({
+                'disponivel': False,
+                'motivo': f'Conflito com marcação {marcacao.codigo} ({marcacao.hora_marcacao.strftime("%H:%M")} - {hora_fim_existente.time().strftime("%H:%M")})'
+            })
+    
+    return JsonResponse({
+        'disponivel': True,
+        'funcionario': funcionario.nome,
+        'horario_trabalho': f'{funcionario.horario_trabalho_inicio.strftime("%H:%M")} - {funcionario.horario_trabalho_fim.strftime("%H:%M")}'
+    })
+
+# ========== ENVIAR LEMBRETE ==========
+@login_required
+@require_POST
+def enviar_lembrete(request, marcacao_id):
+    """Envia lembrete manualmente para uma marcação"""
+    marcacao = get_object_or_404(Marcacao, pk=marcacao_id)
+    tipo = request.POST.get('tipo', 'lembrete_24h')
+    
+    # Verifica se já existe lembrete recente
+    existe = LembreteAgendado.objects.filter(
+        marcacao=marcacao,
+        tipo=tipo,
+        enviado=False
+    ).exists()
+    
+    if existe:
+        return JsonResponse({
+            'success': False,
+            'message': 'Já existe um lembrete agendado para esta marcação!'
+        })
+    
+    # Calcula quando enviar
+    data_hora_marcacao = datetime.combine(marcacao.data_marcacao, marcacao.hora_marcacao)
+    
+    if tipo == 'lembrete_24h':
+        data_hora_envio = data_hora_marcacao - timedelta(hours=24)
+    elif tipo == 'lembrete_1h':
+        data_hora_envio = data_hora_marcacao - timedelta(hours=1)
+    else:
+        data_hora_envio = timezone.now()
+    
+    # Cria lembrete
+    lembrete = LembreteAgendado.objects.create(
+        marcacao=marcacao,
+        tipo=tipo,
+        data_hora_envio=data_hora_envio,
+    )
+    
+    # Tenta enviar imediatamente se for para agora
+    if data_hora_envio <= timezone.now():
+        try:
+            enviar_notificacao_lembrete(lembrete)
+            lembrete.enviado = True
+            lembrete.data_envio = timezone.now()
+            lembrete.save()
+        except Exception as e:
+            logger.error(f"Erro ao enviar lembrete: {e}")
+    
+    return JsonResponse({
+        'success': True,
+        'message': 'Lembrete agendado com sucesso!',
+        'lembrete': {
+            'id': lembrete.id,
+            'tipo': lembrete.tipo,
+            'data_hora_envio': lembrete.data_hora_envio.strftime('%d/%m/%Y %H:%M'),
+            'enviado': lembrete.enviado,
+        }
+    })
+
+def enviar_notificacao_lembrete(lembrete):
+    """Envia notificação de lembrete"""
+    marcacao = lembrete.marcacao
+    
+    if not marcacao.notificar_cliente:
+        return
+    
+    # Configuração de notificação
+    try:
+        config = ConfiguracaoNotificacao.objects.get(tipo=lembrete.tipo)
+        if not config.ativo or not config.enviar_email:
+            return
+    except ConfiguracaoNotificacao.DoesNotExist:
+        return
+    
+    # Envia email para cliente
+    if marcacao.cliente.email:
+        if lembrete.tipo == 'lembrete_24h':
+            subject = f'⏰ LEMBRETE: Sua marcação é amanhã às {marcacao.hora_marcacao.strftime("%H:%M")}'
+            mensagem = f'''Olá {marcacao.cliente.nome},
+
+Este é um lembrete da sua marcação agendada para AMANHÃ:
+
+DETALHES:
+• Código: {marcacao.codigo}
+• Data: {marcacao.data_marcacao.strftime("%d/%m/%Y")}
+• Hora: {marcacao.hora_marcacao.strftime("%H:%M")}
+• Serviço: {marcacao.tipo_servico.nome if marcacao.tipo_servico else "Não especificado"}
+• Origem: {marcacao.origem}
+• Destino: {marcacao.destino}
+• Funcionário responsável: {marcacao.funcionario.nome if marcacao.funcionario else "A definir"}
+
+Por favor, confirme sua presença ou entre em contato se precisar remarcar.
+
+Atenciosamente,
+Equipe da Empresa'''
+        else:  # lembrete_1h
+            subject = f'⏰ LEMBRETE: Sua marcação é em 1 hora ({marcacao.hora_marcacao.strftime("%H:%M")})'
+            mensagem = f'''Olá {marcacao.cliente.nome},
+
+SUA MARCAÇÃO É EM 1 HORA!
+
+DETALHES:
+• Código: {marcacao.codigo}
+• Hora: {marcacao.hora_marcacao.strftime("%H:%M")}
+• Serviço: {marcacao.tipo_servico.nome if marcacao.tipo_servico else "Não especificado"}
+• Origem: {marcacao.origem}
+• Funcionário: {marcacao.funcionario.nome if marcacao.funcionario else "A definir"}
+
+Por favor, esteja no local de origem com antecedência.
+
+Atenciosamente,
+Equipe da Empresa'''
+        
+        try:
+            send_mail(
+                subject=subject,
+                message=mensagem,
+                from_email=settings.DEFAULT_FROM_EMAIL,
+                recipient_list=[marcacao.cliente.email],
+                fail_silently=True,
+            )
+            logger.info(f"Lembrete {lembrete.tipo} enviado para {marcacao.cliente.email}")
+            lembrete.resultado = 'Email enviado com sucesso'
+        except Exception as e:
+            logger.error(f"Erro ao enviar lembrete por email: {e}")
+            lembrete.resultado = f'Erro ao enviar email: {str(e)}'

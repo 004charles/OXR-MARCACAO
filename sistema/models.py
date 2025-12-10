@@ -1,9 +1,12 @@
+# sistema/models.py
 from django.db import models
 from django.contrib.auth.models import User
 from django.core.mail import send_mail
 from django.template.loader import render_to_string
 from django.utils import timezone
 from django.conf import settings
+from django.core.exceptions import ValidationError
+from datetime import datetime, timedelta
 import logging
 
 logger = logging.getLogger(__name__)
@@ -92,7 +95,7 @@ Sistema de Gestão - {timezone.now().strftime("%d/%m/%Y %H:%M")}'''
                 message=mensagem_admin,
                 from_email=settings.DEFAULT_FROM_EMAIL,
                 recipient_list=[settings.ADMIN_EMAIL],
-                fail_silently=True,  # Mude para False para ver erros
+                fail_silently=True,
             )
             logger.info(f"Email de notificação enviado para admin sobre cliente {self.nome}")
         except Exception as e:
@@ -160,6 +163,54 @@ class TipoServico(models.Model):
         return self.nome
 
 
+class Funcionario(models.Model):
+    STATUS_CHOICES = [
+        ('ativo', 'Ativo'),
+        ('inativo', 'Inativo'),
+        ('ferias', 'Férias'),
+        ('licenca', 'Licença'),
+    ]
+    
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='funcionario', null=True, blank=True)
+    codigo = models.CharField(max_length=20, unique=True, editable=False)
+    nome = models.CharField(max_length=200)
+    telefone = models.CharField(max_length=20)
+    email = models.EmailField()
+    especialidade = models.CharField(max_length=100, blank=True, null=True)
+    cor_agenda = models.CharField(max_length=7, default='#1C2E4A')
+    disponivel = models.BooleanField(default=True)
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='ativo')
+    horario_trabalho_inicio = models.TimeField(default='08:00')
+    horario_trabalho_fim = models.TimeField(default='17:00')
+    data_admissao = models.DateField(auto_now_add=True)
+    observacoes = models.TextField(blank=True, null=True)
+    
+    class Meta:
+        ordering = ['nome']
+        verbose_name = 'Funcionário'
+        verbose_name_plural = 'Funcionários'
+    
+    def save(self, *args, **kwargs):
+        if not self.codigo:
+            ultimo = Funcionario.objects.order_by('id').last()
+            if ultimo and ultimo.codigo:
+                try:
+                    ultimo_num = int(ultimo.codigo.split('-')[1])
+                    self.codigo = f'FUN-{ultimo_num + 1:04d}'
+                except:
+                    self.codigo = 'FUN-0001'
+            else:
+                self.codigo = 'FUN-0001'
+        
+        if not self.nome and self.user:
+            self.nome = self.user.get_full_name() or self.user.username
+        
+        super().save(*args, **kwargs)
+    
+    def __str__(self):
+        return f'{self.nome} ({self.codigo})'
+
+
 class Marcacao(models.Model):
     STATUS_CHOICES = [
         ('pendente', '🟡 Pendente'),
@@ -167,26 +218,54 @@ class Marcacao(models.Model):
         ('em_andamento', '🔵 Em Andamento'),
         ('concluido', '✅ Concluído'),
         ('cancelado', '🔴 Cancelado'),
+        ('ausente', '⚫ Cliente Ausente'),
+    ]
+    
+    PRIORIDADE_CHOICES = [
+        ('baixa', 'Baixa'),
+        ('normal', 'Normal'),
+        ('alta', 'Alta'),
+        ('urgente', 'Urgente'),
     ]
     
     codigo = models.CharField(max_length=20, unique=True, editable=False)
     cliente = models.ForeignKey(Cliente, on_delete=models.CASCADE, related_name='marcacoes')
     tipo_servico = models.ForeignKey(TipoServico, on_delete=models.SET_NULL, null=True, blank=True)
+    funcionario = models.ForeignKey(Funcionario, on_delete=models.SET_NULL, null=True, blank=True, related_name='marcacoes')
     data_marcacao = models.DateField()
     hora_marcacao = models.TimeField()
+    hora_fim_estimada = models.TimeField(null=True, blank=True)
     origem = models.CharField(max_length=200)
     destino = models.CharField(max_length=200)
     valor = models.DecimalField(max_digits=10, decimal_places=2)
     observacoes = models.TextField(blank=True, null=True)
+    observacoes_importantes = models.TextField(blank=True, null=True, help_text="Alertas importantes sobre o cliente")
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='pendente')
+    prioridade = models.CharField(max_length=20, choices=PRIORIDADE_CHOICES, default='normal')
     criado_por = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, related_name='marcacoes_criadas')
     data_criacao = models.DateTimeField(auto_now_add=True)
     data_atualizacao = models.DateTimeField(auto_now=True)
+    data_confirmacao = models.DateTimeField(null=True, blank=True)
+    data_conclusao = models.DateTimeField(null=True, blank=True)
+    notificar_cliente = models.BooleanField(default=True)
+    notificar_funcionario = models.BooleanField(default=True)
     
     class Meta:
         ordering = ['data_marcacao', 'hora_marcacao']
         verbose_name = 'Marcação'
         verbose_name_plural = 'Marcações'
+        indexes = [
+            models.Index(fields=['data_marcacao', 'hora_marcacao']),
+            models.Index(fields=['status']),
+            models.Index(fields=['funcionario', 'data_marcacao']),
+        ]
+        constraints = [
+            models.UniqueConstraint(
+                fields=['funcionario', 'data_marcacao', 'hora_marcacao'],
+                condition=models.Q(status__in=['pendente', 'confirmado', 'em_andamento']),
+                name='unique_funcionario_horario'
+            )
+        ]
     
     def save(self, *args, **kwargs):
         # Gera código automático
@@ -207,7 +286,24 @@ class Marcacao(models.Model):
             except:
                 self.codigo = f'{prefix}{ano}-0001'
         
-        # Verifica mudança de status
+        # Calcula hora fim estimada
+        if self.tipo_servico and not self.hora_fim_estimada:
+            hora_inicio = datetime.combine(self.data_marcacao, self.hora_marcacao)
+            hora_fim = hora_inicio + timedelta(hours=self.tipo_servico.duracao_estimada)
+            self.hora_fim_estimada = hora_fim.time()
+        
+        # Verifica se está marcando em horário duplicado para o mesmo funcionário
+        if self.funcionario and self.pk is None:
+            conflito = Marcacao.objects.filter(
+                funcionario=self.funcionario,
+                data_marcacao=self.data_marcacao,
+                hora_marcacao=self.hora_marcacao,
+                status__in=['pendente', 'confirmado', 'em_andamento']
+            ).exists()
+            
+            if conflito:
+                raise ValidationError(f"Funcionário {self.funcionario.nome} já tem uma marcação neste horário!")
+        
         old_status = None
         if self.pk:
             try:
@@ -224,8 +320,9 @@ class Marcacao(models.Model):
             logger.info(f"Nova marcação criada: {self.codigo} para {self.cliente.nome}")
             try:
                 self.enviar_notificacao_nova_marcacao()
+                self.enviar_notificacao_funcionario()
             except Exception as e:
-                logger.error(f"Erro ao enviar notificação de nova marcação: {e}")
+                logger.error(f"Erro ao enviar notificações: {e}")
         
         # Notifica mudança de status
         if old_status and old_status != self.status:
@@ -282,7 +379,7 @@ Sistema de Gestão - {timezone.now().strftime("%d/%m/%Y %H:%M")}'''
                 logger.error(f"Erro ao enviar notificação de nova marcação para admin: {e}")
         
         # Notifica cliente
-        if self.cliente.email:
+        if self.cliente.email and self.notificar_cliente:
             subject_cliente = f'📅 SUA MARCAÇÃO FOI CRIADA: {self.codigo}'
             
             mensagem_cliente = f'''Olá {self.cliente.nome},
@@ -321,6 +418,50 @@ Equipe da Empresa
             except Exception as e:
                 logger.error(f"Erro ao enviar notificação de nova marcação para cliente: {e}")
     
+    def enviar_notificacao_funcionario(self):
+        """Envia notificação para o funcionário atribuído"""
+        if self.funcionario and self.funcionario.email and self.notificar_funcionario:
+            subject = f'📋 NOVA MARCAÇÃO ATRIBUÍDA: {self.codigo}'
+            
+            mensagem = f'''Olá {self.funcionario.nome},
+
+Você foi atribuído(a) a uma nova marcação:
+
+DETALHES DA MARCAÇÃO:
+• Código: {self.codigo}
+• Cliente: {self.cliente.nome}
+• Telefone: {self.cliente.telefone}
+• Tipo de serviço: {self.tipo_servico.nome if self.tipo_servico else "Não especificado"}
+• Data: {self.data_marcacao.strftime("%d/%m/%Y")}
+• Hora: {self.hora_marcacao.strftime("%H:%M")}
+• Origem: {self.origem}
+• Destino: {self.destino}
+• Duração estimada: {self.tipo_servico.duracao_estimada if self.tipo_servico else 1}h
+• Prioridade: {self.get_prioridade_display()}
+
+OBSERVAÇÕES IMPORTANTES:
+{self.observacoes_importantes or "Nenhum alerta"}
+
+OBSERVAÇÕES GERAIS:
+{self.observacoes or "Nenhuma"}
+
+Por favor, confirme sua disponibilidade.
+
+Atenciosamente,
+Sistema de Gestão'''
+            
+            try:
+                send_mail(
+                    subject=subject,
+                    message=mensagem,
+                    from_email=settings.DEFAULT_FROM_EMAIL,
+                    recipient_list=[self.funcionario.email],
+                    fail_silently=True,
+                )
+                logger.info(f"Notificação enviada para funcionário: {self.funcionario.email}")
+            except Exception as e:
+                logger.error(f"Erro ao enviar notificação para funcionário: {e}")
+    
     def enviar_notificacao_status(self, status_anterior):
         """Envia notificação sobre mudança de status"""
         # Mapeamento de status para português
@@ -330,6 +471,7 @@ Equipe da Empresa
             'em_andamento': 'Em andamento',
             'concluido': 'Concluído',
             'cancelado': 'Cancelado',
+            'ausente': 'Cliente Ausente',
         }
         
         # Notifica admin
@@ -373,7 +515,7 @@ Sistema de Gestão - {timezone.now().strftime("%d/%m/%Y %H:%M")}'''
                 logger.error(f"Erro ao enviar notificação de mudança de status para admin: {e}")
         
         # Notifica cliente
-        if self.cliente.email:
+        if self.cliente.email and self.notificar_cliente:
             # Mensagem personalizada baseada no novo status
             if self.status == 'confirmado':
                 subject_cliente = f'✅ SUA MARCAÇÃO FOI CONFIRMADA: {self.codigo}'
@@ -459,6 +601,29 @@ Motivo do cancelamento:
 
 Sentimos muito por qualquer inconveniente.
 Entre em contato para reagendar ou obter mais informações.
+
+Atenciosamente,
+Equipe da Empresa
+📞 {getattr(settings, 'DEFAULT_FROM_EMAIL', 'Contato')}'''
+                
+            elif self.status == 'ausente':
+                subject_cliente = f'⚠️ CLIENTE AUSENTE REGISTRADO: {self.codigo}'
+                
+                mensagem_cliente = f'''⚠️ {self.cliente.nome}, REGISTRO DE AUSÊNCIA
+
+Registramos sua ausência na marcação agendada.
+
+DETALHES:
+• Código: {self.codigo}
+• Data: {self.data_marcacao.strftime("%d/%m/%Y")}
+• Hora: {self.hora_marcacao.strftime("%H:%M")}
+• Origem: {self.origem}
+• Destino: {self.destino}
+
+Observação:
+{self.observacoes or "Cliente não compareceu no horário agendado."}
+
+Por favor, entre em contato para reagendar.
 
 Atenciosamente,
 Equipe da Empresa
@@ -578,3 +743,71 @@ class Pagamento(models.Model):
     
     def __str__(self):
         return f'Pagamento - {self.marcacao.codigo}'
+
+
+class ConfiguracaoNotificacao(models.Model):
+    TIPO_NOTIFICACAO = [
+        ('confirmacao', 'Confirmação de marcação'),
+        ('lembrete_24h', 'Lembrete 24h antes'),
+        ('lembrete_1h', 'Lembrete 1h antes'),
+        ('status_change', 'Mudança de status'),
+        ('novo_cliente', 'Novo cliente'),
+        ('atribuicao', 'Atribuição a funcionário'),
+    ]
+    
+    tipo = models.CharField(max_length=50, choices=TIPO_NOTIFICACAO, unique=True)
+    ativo = models.BooleanField(default=True)
+    enviar_email = models.BooleanField(default=True)
+    enviar_sms = models.BooleanField(default=False)
+    template_email = models.TextField(blank=True, null=True)
+    horas_antecedencia = models.IntegerField(default=24, help_text="Horas antes do evento para enviar lembrete")
+    
+    class Meta:
+        verbose_name = 'Configuração de Notificação'
+        verbose_name_plural = 'Configurações de Notificação'
+    
+    def __str__(self):
+        return self.get_tipo_display()
+
+
+class LembreteAgendado(models.Model):
+    marcacao = models.ForeignKey(Marcacao, on_delete=models.CASCADE, related_name='lembretes')
+    tipo = models.CharField(max_length=50)
+    data_hora_envio = models.DateTimeField()
+    enviado = models.BooleanField(default=False)
+    data_envio = models.DateTimeField(null=True, blank=True)
+    metodo = models.CharField(max_length=20, default='email')
+    resultado = models.TextField(blank=True, null=True)
+    
+    class Meta:
+        ordering = ['data_hora_envio']
+    
+    def __str__(self):
+        return f"Lembrete {self.tipo} para {self.marcacao.codigo}"
+
+
+class HistoricoCliente(models.Model):
+    TIPO_EVENTO = [
+        ('marcacao', 'Marcação'),
+        ('pagamento', 'Pagamento'),
+        ('observacao', 'Observação'),
+        ('problema', 'Problema'),
+        ('elogio', 'Elogio'),
+    ]
+    
+    cliente = models.ForeignKey(Cliente, on_delete=models.CASCADE, related_name='historico')
+    tipo = models.CharField(max_length=20, choices=TIPO_EVENTO)
+    titulo = models.CharField(max_length=200)
+    descricao = models.TextField()
+    marcacao = models.ForeignKey(Marcacao, on_delete=models.SET_NULL, null=True, blank=True, related_name='eventos_cliente')
+    usuario = models.ForeignKey(User, on_delete=models.SET_NULL, null=True)
+    data_criacao = models.DateTimeField(auto_now_add=True)
+    importante = models.BooleanField(default=False)
+    
+    class Meta:
+        ordering = ['-data_criacao']
+        verbose_name = 'Histórico do Cliente'
+        verbose_name_plural = 'Históricos de Clientes'
+    
+    def __str__(self):
+        return f"{self.cliente.nome} - {self.titulo}"

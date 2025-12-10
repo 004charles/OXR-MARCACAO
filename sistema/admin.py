@@ -47,3 +47,6 @@ class PagamentoAdmin(admin.ModelAdmin):
 class ConfiguracaoSistemaAdmin(admin.ModelAdmin):
     list_display = ['chave', 'valor', 'descricao']
     search_fields = ['chave', 'descricao']
+
+
+admin.site.register(Funcionario)

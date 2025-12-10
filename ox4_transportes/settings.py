@@ -25,7 +25,12 @@ SECRET_KEY = 'django-insecure-(1vm6*xl@!dmd*o&!ji=^0t&y^m4b^eddanx_vyvy@3$edtkcz
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ["*"]
+ALLOWED_HOSTS = ["*", "172.17.148.54", "sistema.ox4"]
+
+
+
+
+
 
 
 # Application definition
@@ -43,8 +48,10 @@ INSTALLED_APPS = [
 ]
 
 
-CORS_ALLOW_ALL_ORIGINS = True
-
+CORS_ALLOWED_ORIGINS = [
+    "http://192.168.100.39:8000",
+    "http://sistema.ox4:8000",
+]
 
 
 ASGI_APPLICATION = 'ox4_transportes.asgi.application'

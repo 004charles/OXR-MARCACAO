@@ -46,4 +46,17 @@ urlpatterns = [
     # APIs rápidas
     path('api/clientes/search/', views.api_clientes_search, name='api_clientes_search'),
     path('api/marcacoes/hoje/', views.api_marcacoes_hoje, name='api_marcacoes_hoje'),
+
+    # Novas URLs para as funcionalidades adicionadas
+    path('api/funcionarios/', views.funcionarios_list, name='funcionarios_list'),
+    path('api/funcionarios/novo/', views.funcionario_create, name='funcionario_create'),
+    path('api/funcionarios/<int:pk>/', views.funcionario_detail, name='funcionario_detail'),
+    path('api/painel/diario/', views.painel_diario, name='painel_diario'),
+    path('api/painel/semanal/', views.painel_semanal, name='painel_semanal'),
+    path('api/clientes/<int:cliente_id>/historico/', views.historico_cliente, name='historico_cliente'),
+    path('api/clientes/<int:cliente_id>/historico/add/', views.historico_cliente_add, name='historico_cliente_add'),
+    path('api/relatorios/avancados/', views.relatorios_avancados, name='relatorios_avancados'),
+    path('api/configuracoes/notificacoes/', views.configurar_notificacoes, name='configurar_notificacoes'),
+    path('api/disponibilidade/verificar/', views.verificar_disponibilidade, name='verificar_disponibilidade'),
+    path('api/marcacoes/<int:marcacao_id>/enviar-lembrete/', views.enviar_lembrete, name='enviar_lembrete'),
 ]
